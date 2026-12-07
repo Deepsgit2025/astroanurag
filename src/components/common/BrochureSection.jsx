@@ -110,7 +110,7 @@ export default function BrochureSection() {
       <div
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2a1747] via-[#22123b] to-[#1b1033] text-white border border-amber-300/25 shadow-2xl p-6 sm:p-10 transition-shadow duration-300"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#45223B] via-[#16173A] to-[#2A4E63] text-white border border-[#B07D3A]/35 shadow-2xl p-6 sm:p-10 transition-shadow duration-300"
       >
         {/* Cursor-reactive celestial spotlight */}
         <div
@@ -335,11 +335,11 @@ export default function BrochureSection() {
           onClick={() => setShowPreview(false)}
         >
           <div
-            className="relative w-full max-w-5xl h-[88vh] flex flex-col rounded-2xl overflow-hidden bg-[#1b1033] border border-amber-300/30 shadow-2xl"
+            className="relative w-full max-w-5xl h-[88vh] flex flex-col rounded-2xl overflow-hidden bg-[#16173A] border border-[#B07D3A]/40 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#2a1747] border-b border-white/15 text-white">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#45223B] border-b border-white/15 text-white">
               <div className="flex items-center gap-2.5">
                 <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
                 <div>
@@ -401,7 +401,7 @@ export default function BrochureSection() {
             </div>
 
             {/* Mobile/Fallback Footer */}
-            <div className="px-4 sm:px-6 py-2.5 bg-[#2a1747] border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-purple-100/85">
+            <div className="px-4 sm:px-6 py-2.5 bg-[#45223B] border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-purple-100/85">
               <span>
                 {lang === 'en'
                   ? 'If your mobile browser does not display inline PDFs, use Download or Open Tab above.'

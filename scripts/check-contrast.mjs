@@ -30,30 +30,30 @@ function contrastRatio(hex1, hex2) {
 
 const tokenPairs = [
   // Normal body text on light backgrounds (min 4.5:1)
-  { name: 'Ink text on cream background', text: '#241a2b', bg: '#fbf7f0', min: 4.5 },
-  { name: 'Ink text on white surface', text: '#241a2b', bg: '#ffffff', min: 4.5 },
-  { name: 'Muted text on cream background', text: '#5a4e60', bg: '#fbf7f0', min: 4.5 },
-  { name: 'Muted text on white surface', text: '#5a4e60', bg: '#ffffff', min: 4.5 },
+  { name: 'Ink text (#16173A) on cream background', text: '#16173A', bg: '#fbf7f0', min: 4.5 },
+  { name: 'Ink text (#16173A) on white surface', text: '#16173A', bg: '#ffffff', min: 4.5 },
+  { name: 'Muted text (#443449) on cream background', text: '#443449', bg: '#fbf7f0', min: 4.5 },
+  { name: 'Muted text (#443449) on white surface', text: '#443449', bg: '#ffffff', min: 4.5 },
   { name: 'Primary link/text on cream background', text: '#9a5b0f', bg: '#fbf7f0', min: 4.5 },
   { name: 'Primary link/text on white surface', text: '#9a5b0f', bg: '#ffffff', min: 4.5 },
 
-  // Accent colours on light backgrounds
-  { name: 'Accent rose text on white surface', text: '#b0245f', bg: '#ffffff', min: 4.5 },
-  { name: 'Accent rose text on cream background', text: '#b0245f', bg: '#fbf7f0', min: 4.5 },
-  { name: 'Accent violet text on white surface', text: '#5b3ba8', bg: '#ffffff', min: 4.5 },
-  { name: 'Accent violet text on cream background', text: '#5b3ba8', bg: '#fbf7f0', min: 4.5 },
-  { name: 'Accent teal text on white surface', text: '#0f766e', bg: '#ffffff', min: 4.5 },
-  { name: 'Accent teal text on cream background', text: '#0f766e', bg: '#fbf7f0', min: 4.5 },
+  // Sagittarius Accent colours on light backgrounds
+  { name: 'Accent plum (#45223B) text on white surface', text: '#45223B', bg: '#ffffff', min: 4.5 },
+  { name: 'Accent plum (#45223B) text on cream background', text: '#45223B', bg: '#fbf7f0', min: 4.5 },
+  { name: 'Accent violet (#443449) text on white surface', text: '#443449', bg: '#ffffff', min: 4.5 },
+  { name: 'Accent violet (#443449) text on cream background', text: '#443449', bg: '#fbf7f0', min: 4.5 },
+  { name: 'Accent teal (#2A4E63) text on white surface', text: '#2A4E63', bg: '#ffffff', min: 4.5 },
+  { name: 'Accent teal (#2A4E63) text on cream background', text: '#2A4E63', bg: '#fbf7f0', min: 4.5 },
 
   // Primary button gradient with white text
   { name: 'White text on primary button gradient start', text: '#ffffff', bg: '#a95e0c', min: 4.5 },
   { name: 'White text on primary button gradient end', text: '#ffffff', bg: '#8f4f0a', min: 4.5 },
 
-  // Dark sections with white and lilac text
-  { name: 'White text on dark section background start', text: '#ffffff', bg: '#2a1747', min: 4.5 },
-  { name: 'White text on dark section background end', text: '#ffffff', bg: '#1b1033', min: 4.5 },
-  { name: 'Lilac text (#e9defa) on dark section background start', text: '#e9defa', bg: '#2a1747', min: 4.5 },
-  { name: 'Lilac text (#e9defa) on dark section background end', text: '#e9defa', bg: '#1b1033', min: 4.5 },
+  // Sagittarius Dark sections with white and lilac text
+  { name: 'White text on Sagittarius plum (#45223B)', text: '#ffffff', bg: '#45223B', min: 4.5 },
+  { name: 'White text on Sagittarius midnight (#16173A)', text: '#ffffff', bg: '#16173A', min: 4.5 },
+  { name: 'Lilac text (#e9defa) on Sagittarius plum (#45223B)', text: '#e9defa', bg: '#45223B', min: 4.5 },
+  { name: 'Lilac text (#e9defa) on Sagittarius midnight (#16173A)', text: '#e9defa', bg: '#16173A', min: 4.5 },
 
   // Interactive states: placeholder, focus
   { name: 'Placeholder text (#6b5f73) on input surface (#ffffff)', text: '#6b5f73', bg: '#ffffff', min: 4.5 },

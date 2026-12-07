@@ -5,15 +5,17 @@
 :root {
   --color-bg: #fbf7f0;
   --color-surface: #ffffff;
-  --color-ink: #241a2b;
-  --color-muted: #5a4e60;
+  --color-ink: #16173A;
+  --color-muted: #443449;
   --color-border: #eadfce;
   --color-primary: #9a5b0f;
   --color-btn-start: #a95e0c;
   --color-btn-end: #8f4f0a;
-  --color-accent-rose: #b0245f;
-  --color-accent-violet: #5b3ba8;
-  --color-accent-teal: #0f766e;
+  --color-accent-rose: #45223B;
+  --color-accent-violet: #443449;
+  --color-accent-teal: #2A4E63;
+  --color-accent-sage: #697763;
+  --color-sagittarius-gold: #B07D3A;
   --radius-card: 24px;
   --radius-btn: 999px;
 }
