@@ -168,6 +168,79 @@ export default function About() {
             </div>
           </div>
 
+          {/* Moments & Highlights Gallery */}
+          <div className="mb-20">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <span className="badge-pill mb-3">
+                <Sparkles className="w-3.5 h-3.5 text-primary" />
+                <span>{lang === 'hi' ? 'प्रमुख झलकियाँ एवं संवाद' : 'Moments & Highlights'}</span>
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink">
+                {lang === 'hi' ? 'आध्यात्मिक संवाद एवं मंच सहभागिता' : 'Conferences, Dialogues & Presence'}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.5 }}
+                whileHover={{ y: -4 }}
+                className="card-clean overflow-hidden flex flex-col"
+              >
+                <div className="aspect-[4/5] w-full overflow-hidden bg-cream">
+                  <img
+                    src="/anurag-ranveer.jpg"
+                    alt="Anurag Tiwari with Ranveer Allahbadia"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                  <h3 className="font-serif text-xl font-semibold text-ink mb-1">
+                    {lang === 'hi' ? 'विशेष अतिथि एवं मीडिया संवाद' : 'Creator & Spiritual Dialogue'}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    {lang === 'hi'
+                      ? 'रणवीर इलाहाबादिया (BeerBiceps) के साथ आध्यात्मिकता, ऊर्जा विज्ञान और आधुनिक जीवन पर संवाद।'
+                      : 'With Ranveer Allahbadia (BeerBiceps) during an invited spiritual & mindset conclave.'}
+                  </p>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                whileHover={{ y: -4 }}
+                className="card-clean overflow-hidden flex flex-col"
+              >
+                <div className="aspect-[4/5] w-full overflow-hidden bg-cream">
+                  <img
+                    src="/anurag-chair.jpg"
+                    alt="Anurag Tiwari in consultation session"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                  <h3 className="font-serif text-xl font-semibold text-ink mb-1">
+                    {lang === 'hi' ? 'वैदिक मार्गदर्शन एवं परामर्श' : 'Personal Guidance & Energy Sessions'}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    {lang === 'hi'
+                      ? '2016 से 10,000+ साधकों को ज्योतिष, अंकशास्त्र और ऊर्जा संतुलन द्वारा व्यावहारिक स्पष्टता।'
+                      : 'Guiding 10,000+ seekers since 2016 with practical Vedic clarity, numerology, and chakra alignment.'}
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+
           {/* Exposure & Credentials Chips */}
           <div className="text-center max-w-4xl mx-auto">
             <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink mb-6">
