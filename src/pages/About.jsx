@@ -68,18 +68,18 @@ export default function About() {
           {/* Story & Cutout Portrait Section */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-20">
             
-            {/* Portrait */}
+            {/* Professional Portrait */}
             <div className="lg:col-span-5 flex justify-center">
               <div
-                className="relative w-64 sm:w-72 md:w-80 h-[360px] sm:h-[420px] rounded-card overflow-hidden shadow-photo border-2 border-white ring-1 ring-primary/20 bg-white"
+                className="relative w-72 sm:w-80 md:w-[340px] h-[390px] sm:h-[440px] rounded-card overflow-hidden shadow-photo border-2 border-white ring-1 ring-primary/20 bg-white"
               >
                 <img
-                  src="/anurag-portrait.png"
-                  alt="Anurag Tiwari, Vedic Astrologer in Indore"
+                  src="/anurag-professional.jpg"
+                  alt="Anurag Tiwari, Vedic Astrologer and Spiritual Guide in Indore"
                   onError={(e) => {
-                    e.currentTarget.src = '/anurag.jpg'
+                    e.currentTarget.src = '/anurag-portrait.png'
                   }}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
                 />
               </div>
             </div>
@@ -215,6 +215,35 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.5, delay: 0.1 }}
+                whileHover={{ y: -4 }}
+                className="card-clean overflow-hidden flex flex-col"
+              >
+                <div className="aspect-[4/5] w-full overflow-hidden bg-cream">
+                  <img
+                    src="/anurag-podcast.jpg"
+                    alt="Anurag Tiwari in podcast and spiritual conversation"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                  <h3 className="font-serif text-xl font-semibold text-ink mb-1">
+                    {lang === 'hi' ? 'आध्यात्मिक पॉडकास्ट एवं संवाद' : 'Podcast & Spiritual Dialogue'}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    {lang === 'hi'
+                      ? 'वैदिक परंपरा, चेतना, ऊर्जा संतुलन और आध्यात्मिक जीवनशैली पर गहन चर्चा।'
+                      : 'In-depth podcast dialogue on Vedic traditions, consciousness, energy, and spiritual clarity.'}
+                  </p>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.5, delay: 0.15 }}
                 whileHover={{ y: -4 }}
                 className="card-clean overflow-hidden flex flex-col"
               >
