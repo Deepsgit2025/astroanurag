@@ -6,6 +6,7 @@ import { computeKundli } from '../engine/kundli'
 import { citiesDirectory, searchPlacesWorldwide } from '../engine/places'
 import NorthIndianChart from '../components/kundli/NorthIndianChart'
 import SouthIndianChart from '../components/kundli/SouthIndianChart'
+import GemstonePanel from '../components/kundli/GemstonePanel'
 import RouteTransition from '../components/common/RouteTransition'
 import {
   Orbit,
@@ -522,6 +523,7 @@ export default function Kundli() {
                     { id: 'dasha', label: lang === 'hi' ? 'विंशोत्तरी दशा' : 'Vimshottari Dasha' },
                     { id: 'yogas', label: lang === 'hi' ? 'योग एवं दोष' : 'Yogas & Doshas' },
                     { id: 'predictions', label: lang === 'hi' ? 'फलकथन एवं उपाय' : 'Predictions & Remedies' },
+                    { id: 'gemstones', label: lang === 'hi' ? 'रत्न सुझाव (Gemstones)' : 'Gemstone Panel' },
                   ].map((tab) => (
                     <button
                       key={tab.id}
@@ -930,6 +932,11 @@ export default function Kundli() {
                     </div>
 
                   </div>
+                )}
+
+                {/* TAB 6: GEMSTONE (RATNA) SUGGESTION PANEL */}
+                {(activeTab === 'gemstones') && (
+                  <GemstonePanel kundliResult={kundliResult} />
                 )}
 
                 {/* Visible Safety & Method Note */}
