@@ -956,7 +956,12 @@ export default function Kundli() {
                 </div>
 
                 {/* Final Booking WhatsApp Banner */}
-                <div className="text-center pt-6 no-print">
+                <div className="text-center pt-6 no-print space-y-2.5">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold uppercase tracking-wider">
+                      {lang === 'hi' ? 'प्रथम चैट निःशुल्क • First Chat Free' : 'First Chat Free with Pt. Anurag Tiwari'}
+                    </span>
+                  </div>
                   <a
                     href={getWhatsAppKundliUrl()}
                     target="_blank"
@@ -964,7 +969,7 @@ export default function Kundli() {
                     className="btn-primary px-8 py-4 text-xs uppercase tracking-wider gap-2 inline-flex"
                   >
                     <MessageCircle className="w-5 h-5 fill-white" />
-                    <span>{lang === 'hi' ? 'अनुराग तिवारी जी के साथ संपूर्ण कुंडली परामर्श बुक करें' : 'Book Full Chart Consultation with Anurag Tiwari'}</span>
+                    <span>{lang === 'hi' ? 'पहली निःशुल्क चैट शुरू करें / परामर्श बुक करें' : 'Start First Free Chat / Book Full Chart Consultation'}</span>
                   </a>
                 </div>
 

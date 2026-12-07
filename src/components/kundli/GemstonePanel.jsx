@@ -204,8 +204,8 @@ export default function GemstonePanel({ kundliResult }) {
     const stoneTitle = lang === 'hi' ? item.gem.stoneHi : item.gem.stoneEn;
     const msg =
       lang === 'hi'
-        ? `नमस्ते अनुराग जी, मेरी कुंडली (${kundliResult?.meta?.name || ''}, लग्न: ${lagnaName}, चंद्र राशि: ${moonName}) में ${stoneTitle} (${item.label.hi}) सुझाया गया है। क्या मेरे लिए यह रत्न धारण करना शुभ रहेगा?`
-        : `Namaste Anurag ji, my Kundli (${kundliResult?.meta?.name || ''}, Lagna: ${lagnaName}, Moon Sign: ${moonName}) suggests ${stoneTitle} as my ${item.label.en}. I would like your guidance before wearing it.`;
+        ? `नमस्ते अनुराग जी (प्रथम चैट निःशुल्क), मेरी कुंडली (${kundliResult?.meta?.name || ''}, लग्न: ${lagnaName}, चंद्र राशि: ${moonName}) में ${stoneTitle} (${item.label.hi}) सुझाया गया है। क्या मेरे लिए यह रत्न धारण करना शुभ रहेगा?`
+        : `Namaste Anurag ji (First Chat Free), my Kundli (${kundliResult?.meta?.name || ''}, Lagna: ${lagnaName}, Moon Sign: ${moonName}) suggests ${stoneTitle} as my ${item.label.en}. I would like your free first-chat guidance before wearing it.`;
     return `${siteContent.brand.whatsappBaseUrl}?text=${encodeURIComponent(msg)}`;
   };
 
@@ -215,9 +215,15 @@ export default function GemstonePanel({ kundliResult }) {
       <div className="card-clean p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-light/60 border border-primary/25 text-primary text-[11px] font-bold uppercase tracking-wider mb-2">
-              <Gem className="w-3.5 h-3.5" />
-              <span>{lang === 'hi' ? 'वैदिक रत्न परामर्श पैनल' : 'Vedic Ratna Suggestion Panel'}</span>
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-light/60 border border-primary/25 text-primary text-[11px] font-bold uppercase tracking-wider">
+                <Gem className="w-3.5 h-3.5" />
+                <span>{lang === 'hi' ? 'वैदिक रत्न परामर्श पैनल' : 'Vedic Ratna Suggestion Panel'}</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
+                <span>{lang === 'hi' ? 'प्रथम चैट निःशुल्क (First Chat Free)' : 'First Chat Free'}</span>
+              </div>
             </div>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-ink">
               {lang === 'hi'
@@ -315,7 +321,7 @@ export default function GemstonePanel({ kundliResult }) {
               className="btn-primary px-4 py-2.5 text-xs uppercase tracking-wider gap-1.5 inline-flex items-center"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>{lang === 'hi' ? 'रत्न पुष्टि पूछें' : 'Verify This Stone'}</span>
+              <span>{lang === 'hi' ? 'प्रथम चैट निःशुल्क — रत्न पूछें' : 'First Chat Free — Verify Stone'}</span>
             </a>
             <button
               type="button"
