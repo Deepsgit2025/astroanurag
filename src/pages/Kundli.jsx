@@ -1,9 +1,9 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
 import { siteContent } from '../data/content'
 import { computeKundli } from '../engine/kundli'
-import { citiesDirectory } from '../engine/places'
+import { citiesDirectory, searchPlacesWorldwide } from '../engine/places'
 import NorthIndianChart from '../components/kundli/NorthIndianChart'
 import SouthIndianChart from '../components/kundli/SouthIndianChart'
 import RouteTransition from '../components/common/RouteTransition'
@@ -20,6 +20,7 @@ import {
   Info,
   CheckCircle2,
   ChevronDown,
+  Globe,
 } from 'lucide-react'
 
 export default function Kundli() {
@@ -34,6 +35,9 @@ export default function Kundli() {
   const [selectedCity, setSelectedCity] = useState(citiesDirectory[0]) // Indore
   const [citySearch, setCitySearch] = useState('')
   const [isCityDropdownOpen, setIsCityDropdownOpen] = useState(false)
+  const [remoteCities, setRemoteCities] = useState([])
+  const [isSearchingMap, setIsSearchingMap] = useState(false)
+  const cityDropdownRef = useRef(null)
   const [useCustomLocation, setUseCustomLocation] = useState(false)
   const [customLat, setCustomLat] = useState('22.7196')
   const [customLon, setCustomLon] = useState('75.8577')
@@ -44,6 +48,45 @@ export default function Kundli() {
   const [kundliResult, setKundliResult] = useState(null)
   const [chartStyle, setChartStyle] = useState('north') // 'north' or 'south'
   const [activeTab, setActiveTab] = useState('charts') // 'charts', 'planets', 'yogas', 'dasha', 'predictions'
+
+  // Close place dropdown on outside click
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (cityDropdownRef.current && !cityDropdownRef.current.contains(e.target)) {
+        setIsCityDropdownOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleOutside)
+    return () => document.removeEventListener('mousedown', handleOutside)
+  }, [])
+
+  // Debounced live worldwide map search via OpenStreetMap Nominatim
+  useEffect(() => {
+    const q = citySearch.trim()
+    if (!isCityDropdownOpen || q.length < 3) {
+      setRemoteCities([])
+      setIsSearchingMap(false)
+      return
+    }
+
+    const controller = new AbortController()
+    setIsSearchingMap(true)
+    const timer = setTimeout(async () => {
+      try {
+        const results = await searchPlacesWorldwide(q, controller.signal)
+        setRemoteCities(results)
+      } catch (err) {
+        if (err.name !== 'AbortError') setRemoteCities([])
+      } finally {
+        setIsSearchingMap(false)
+      }
+    }, 350)
+
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [citySearch, isCityDropdownOpen])
 
   // Filter cities for autocomplete
   const filteredCities = citiesDirectory.filter((c) =>
@@ -192,51 +235,124 @@ export default function Kundli() {
                 </div>
 
                 {/* Place of Birth */}
-                <div className="relative">
+                <div className="relative" ref={cityDropdownRef}>
                   <label className="block text-xs uppercase tracking-wider font-semibold text-ink mb-1.5 flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-primary" />
-                    <span>{lang === 'hi' ? 'जन्म स्थान' : 'Place of Birth'}</span>
+                    <span>{lang === 'hi' ? 'जन्म स्थान (संपूर्ण विश्व)' : 'Place of Birth (Global Search)'}</span>
                   </label>
 
                   <div
                     onClick={() => setIsCityDropdownOpen(!isCityDropdownOpen)}
                     className="w-full px-4 py-2.5 rounded-xl border border-border bg-cream/50 text-ink text-sm flex items-center justify-between cursor-pointer"
                   >
-                    <span className="truncate">{selectedCity.name}, {selectedCity.country}</span>
+                    <span className="truncate">
+                      {selectedCity.name}
+                      {selectedCity.state ? `, ${selectedCity.state}` : ''}, {selectedCity.country}
+                    </span>
                     <ChevronDown className="w-4 h-4 text-muted shrink-0" />
                   </div>
 
-                  {/* Dropdown search */}
+                  {/* Dropdown search (Local Directory + Live Global Map Search) */}
                   {isCityDropdownOpen && (
-                    <div className="absolute top-full left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto bg-white border border-border rounded-xl shadow-lg p-2">
+                    <div className="absolute top-full left-0 right-0 z-30 mt-1 max-h-72 overflow-y-auto bg-white border border-border rounded-xl shadow-lg p-2">
                       <input
                         type="text"
-                        placeholder={lang === 'hi' ? 'शहर खोजें...' : 'Search city...'}
+                        placeholder={
+                          lang === 'hi'
+                            ? 'कोई भी शहर, कस्बा या गांव खोजें (जैसे विदिशा)...'
+                            : 'Search any city, town or village (e.g. Vidisha)...'
+                        }
                         value={citySearch}
                         onChange={(e) => setCitySearch(e.target.value)}
-                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-border mb-2"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-border mb-2 focus:outline-none focus:ring-2 focus:ring-primary"
                         autoFocus
                       />
-                      <div className="space-y-1">
-                        {filteredCities.slice(0, 30).map((c) => (
-                          <div
-                            key={`${c.name}-${c.country}`}
-                            onClick={() => {
-                              setSelectedCity(c)
-                              setIsCityDropdownOpen(false)
-                            }}
-                            className="px-3 py-1.5 rounded-lg text-xs hover:bg-gold-light cursor-pointer text-ink flex items-center justify-between"
-                          >
-                            <span className="font-medium">{c.name}</span>
-                            <span className="text-[10px] text-muted">{c.country} (UTC {c.tz >= 0 ? `+${c.tz}` : c.tz})</span>
+
+                      {filteredCities.length > 0 && (
+                        <div className="mb-2">
+                          <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-muted">
+                            {lang === 'hi' ? 'त्वरित शहर सूची' : 'Quick Directory'}
                           </div>
-                        ))}
-                      </div>
+                          <div className="space-y-0.5">
+                            {filteredCities.slice(0, 20).map((c) => (
+                              <div
+                                key={`${c.name}-${c.state}-${c.country}`}
+                                onClick={() => {
+                                  setSelectedCity(c)
+                                  setIsCityDropdownOpen(false)
+                                }}
+                                className="px-3 py-1.5 rounded-lg text-xs hover:bg-gold-light cursor-pointer text-ink flex items-center justify-between gap-2"
+                              >
+                                <span className="font-medium truncate">
+                                  {c.name}{c.state ? `, ${c.state}` : ''}
+                                </span>
+                                <span className="text-[10px] text-muted shrink-0">
+                                  {c.country} (UTC {c.tz >= 0 ? `+${c.tz}` : c.tz})
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {citySearch.trim().length >= 3 && (
+                        <div className="pt-2 border-t border-border">
+                          <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+                            <Globe className="w-3 h-3" />
+                            <span>
+                              {isSearchingMap
+                                ? lang === 'hi'
+                                  ? 'विश्व मानचित्र पर खोजा जा रहा है...'
+                                  : 'Searching global map...'
+                                : lang === 'hi'
+                                ? 'विश्व मानचित्र परिणाम'
+                                : 'Global Map Results'}
+                            </span>
+                          </div>
+                          {remoteCities.length > 0 ? (
+                            <div className="space-y-0.5 mt-1">
+                              {remoteCities.map((rc, i) => (
+                                <div
+                                  key={`remote-${i}-${rc.lat}-${rc.lon}`}
+                                  onClick={() => {
+                                    setSelectedCity(rc)
+                                    setIsCityDropdownOpen(false)
+                                  }}
+                                  className="px-3 py-1.5 rounded-lg text-xs hover:bg-gold-light cursor-pointer text-ink flex flex-col"
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="font-semibold truncate">{rc.name}</span>
+                                    <span className="text-[10px] text-muted shrink-0">
+                                      UTC {rc.tz >= 0 ? `+${rc.tz}` : rc.tz}
+                                    </span>
+                                  </div>
+                                  <span className="text-[10px] text-muted truncate">
+                                    {rc.displayLabel}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            !isSearchingMap && (
+                              <p className="px-3 py-1.5 text-[11px] text-muted">
+                                {lang === 'hi' ? 'कोई अतिरिक्त स्थान नहीं मिला।' : 'No additional map results.'}
+                              </p>
+                            )
+                          )}
+                        </div>
+                      )}
                     </div>
                   )}
 
+                  <div className="mt-1.5 flex items-center justify-between text-[10px] text-muted font-mono">
+                    <span>
+                      {selectedCity.lat.toFixed(2)}°N, {selectedCity.lon.toFixed(2)}°E • UTC{' '}
+                      {selectedCity.tz >= 0 ? `+${selectedCity.tz}` : selectedCity.tz}
+                    </span>
+                  </div>
+
                   {selectedCity.country !== 'India' && (
-                    <p className="text-[10px] text-accent-rose mt-1">
+                    <p className="text-[10px] text-accent-rose mt-0.5">
                       {lang === 'hi' ? 'नोट: विदेशी स्थानों हेतु जन्म समय का UTC अंतर जांचें।' : 'Note: Confirm historical DST/UTC offset at birth.'}
                     </p>
                   )}

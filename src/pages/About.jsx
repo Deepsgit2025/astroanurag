@@ -325,6 +325,64 @@ export default function About() {
                   </p>
                 </div>
               </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.5, delay: 0.15 }}
+                whileHover={{ y: -4 }}
+                className="card-clean overflow-hidden flex flex-col"
+              >
+                <div className="aspect-[4/5] w-full overflow-hidden bg-cream">
+                  <img
+                    src="/anurag-conclave.jpg"
+                    alt="Anurag Tiwari at national leadership conclave"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                  <h3 className="font-serif text-xl font-semibold text-ink mb-1">
+                    {lang === 'hi' ? 'राष्ट्रीय सम्मेलन एवं विशिष्ट अतिथि भेंट' : 'Invited Conclave & Leadership Meet'}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    {lang === 'hi'
+                      ? 'प्रतिष्ठित राष्ट्रीय मंचों एवं विचार-संवाद सम्मेलनों में विशिष्ट सहभागिता।'
+                      : 'Representing holistic wellness and Vedic perspective at invited national conclaves.'}
+                  </p>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                whileHover={{ y: -4 }}
+                className="card-clean overflow-hidden flex flex-col"
+              >
+                <div className="aspect-[4/5] w-full overflow-hidden bg-cream">
+                  <img
+                    src="/anurag-spiritual.jpg"
+                    alt="Anurag Tiwari in spiritual dialogue"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                  <h3 className="font-serif text-xl font-semibold text-ink mb-1">
+                    {lang === 'hi' ? 'आध्यात्मिक संत एवं वैदिक संवाद' : 'Spiritual Leadership & Vedic Exchange'}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    {lang === 'hi'
+                      ? 'संतों, साधकों और आध्यात्मिक मार्गदर्शकों के साथ वैदिक ज्ञान एवं साधना का सान्निध्य।'
+                      : 'Meaningful exchanges with spiritual leaders on Vedic traditions, devotion, and inner clarity.'}
+                  </p>
+                </div>
+              </motion.div>
             </div>
           </div>
 

@@ -4,16 +4,39 @@
 export const citiesDirectory = [
   // Madhya Pradesh / Central India
   { name: 'Indore', state: 'Madhya Pradesh', country: 'India', lat: 22.7196, lon: 75.8577, tz: 5.5 },
-  { name: 'Ujjain', state: 'Madhya Pradesh', country: 'India', lat: 23.1765, lon: 75.7885, tz: 5.5 },
   { name: 'Bhopal', state: 'Madhya Pradesh', country: 'India', lat: 23.2599, lon: 77.4126, tz: 5.5 },
+  { name: 'Vidisha', state: 'Madhya Pradesh', country: 'India', lat: 23.5251, lon: 77.8081, tz: 5.5 },
+  { name: 'Ganj Basoda', state: 'Madhya Pradesh', country: 'India', lat: 23.8543, lon: 77.9347, tz: 5.5 },
+  { name: 'Sironj', state: 'Madhya Pradesh', country: 'India', lat: 24.1032, lon: 77.6908, tz: 5.5 },
+  { name: 'Raisen', state: 'Madhya Pradesh', country: 'India', lat: 23.3315, lon: 77.7824, tz: 5.5 },
+  { name: 'Sehore', state: 'Madhya Pradesh', country: 'India', lat: 23.2032, lon: 77.0844, tz: 5.5 },
+  { name: 'Ujjain', state: 'Madhya Pradesh', country: 'India', lat: 23.1765, lon: 75.7885, tz: 5.5 },
   { name: 'Dewas', state: 'Madhya Pradesh', country: 'India', lat: 22.9676, lon: 76.0534, tz: 5.5 },
   { name: 'Ratlam', state: 'Madhya Pradesh', country: 'India', lat: 23.3315, lon: 75.0367, tz: 5.5 },
   { name: 'Khandwa', state: 'Madhya Pradesh', country: 'India', lat: 21.8314, lon: 76.3498, tz: 5.5 },
+  { name: 'Khargone', state: 'Madhya Pradesh', country: 'India', lat: 21.8235, lon: 75.6102, tz: 5.5 },
+  { name: 'Burhanpur', state: 'Madhya Pradesh', country: 'India', lat: 21.3104, lon: 76.2280, tz: 5.5 },
+  { name: 'Mandsaur', state: 'Madhya Pradesh', country: 'India', lat: 24.0768, lon: 75.0693, tz: 5.5 },
+  { name: 'Neemuch', state: 'Madhya Pradesh', country: 'India', lat: 24.4764, lon: 74.8624, tz: 5.5 },
+  { name: 'Dhar', state: 'Madhya Pradesh', country: 'India', lat: 22.6013, lon: 75.3025, tz: 5.5 },
   { name: 'Jabalpur', state: 'Madhya Pradesh', country: 'India', lat: 23.1815, lon: 79.9864, tz: 5.5 },
   { name: 'Gwalior', state: 'Madhya Pradesh', country: 'India', lat: 26.2183, lon: 78.1828, tz: 5.5 },
   { name: 'Sagar', state: 'Madhya Pradesh', country: 'India', lat: 23.8388, lon: 78.7378, tz: 5.5 },
+  { name: 'Damoh', state: 'Madhya Pradesh', country: 'India', lat: 23.8323, lon: 79.4422, tz: 5.5 },
+  { name: 'Katni', state: 'Madhya Pradesh', country: 'India', lat: 23.8343, lon: 80.3894, tz: 5.5 },
   { name: 'Satna', state: 'Madhya Pradesh', country: 'India', lat: 24.5824, lon: 80.8286, tz: 5.5 },
   { name: 'Rewa', state: 'Madhya Pradesh', country: 'India', lat: 24.5362, lon: 81.3037, tz: 5.5 },
+  { name: 'Narmadapuram (Hoshangabad)', state: 'Madhya Pradesh', country: 'India', lat: 22.7519, lon: 77.7289, tz: 5.5 },
+  { name: 'Itarsi', state: 'Madhya Pradesh', country: 'India', lat: 22.6143, lon: 77.7667, tz: 5.5 },
+  { name: 'Betul', state: 'Madhya Pradesh', country: 'India', lat: 21.9010, lon: 77.8961, tz: 5.5 },
+  { name: 'Chhindwara', state: 'Madhya Pradesh', country: 'India', lat: 22.0574, lon: 78.9382, tz: 5.5 },
+  { name: 'Shivpuri', state: 'Madhya Pradesh', country: 'India', lat: 25.4235, lon: 77.6611, tz: 5.5 },
+  { name: 'Guna', state: 'Madhya Pradesh', country: 'India', lat: 24.6471, lon: 77.3112, tz: 5.5 },
+  { name: 'Ashoknagar', state: 'Madhya Pradesh', country: 'India', lat: 24.5761, lon: 77.7280, tz: 5.5 },
+  { name: 'Morena', state: 'Madhya Pradesh', country: 'India', lat: 26.4998, lon: 77.9912, tz: 5.5 },
+  { name: 'Chhatarpur', state: 'Madhya Pradesh', country: 'India', lat: 24.9178, lon: 79.5887, tz: 5.5 },
+  { name: 'Singrauli', state: 'Madhya Pradesh', country: 'India', lat: 24.1992, lon: 82.6645, tz: 5.5 },
+  { name: 'Shahdol', state: 'Madhya Pradesh', country: 'India', lat: 23.2981, lon: 81.3612, tz: 5.5 },
 
   // Major Indian Metros and Capitals
   { name: 'Delhi / New Delhi', state: 'Delhi', country: 'India', lat: 28.6139, lon: 77.2090, tz: 5.5 },
@@ -98,4 +121,60 @@ export const citiesDirectory = [
   { name: 'Johannesburg', state: 'Gauteng', country: 'South Africa', lat: -26.2041, lon: 28.0473, tz: 2 },
   { name: 'Port Louis', state: 'Port Louis', country: 'Mauritius', lat: -20.1609, lon: 57.5012, tz: 4 },
 ]
+
+/**
+ * Live worldwide geocoding lookup via OpenStreetMap Nominatim
+ * Returns formatted place objects for any city, town, or village globally.
+ */
+export async function searchPlacesWorldwide(query, signal) {
+  const q = (query || '').trim()
+  if (q.length < 3) return []
+
+  const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=8&q=${encodeURIComponent(q)}`
+  const res = await fetch(url, {
+    signal,
+    headers: { Accept: 'application/json' },
+  })
+  if (!res.ok) return []
+
+  const data = await res.json()
+  if (!Array.isArray(data)) return []
+
+  return data.map((item) => {
+    const lat = parseFloat(item.lat)
+    const lon = parseFloat(item.lon)
+    const addr = item.address || {}
+    const countryCode = (addr.country_code || '').toLowerCase()
+    const country = addr.country || 'World'
+    const state = addr.state || addr.region || addr.county || ''
+    const placeName =
+      addr.city ||
+      addr.town ||
+      addr.village ||
+      addr.suburb ||
+      addr.county ||
+      item.name ||
+      item.display_name.split(',')[0]
+
+    // Exact IST for India; solar-longitude 0.5h approximation elsewhere
+    const tz =
+      countryCode === 'in'
+        ? 5.5
+        : countryCode === 'np'
+        ? 5.75
+        : Math.round((lon / 15) * 2) / 2
+
+    return {
+      name: placeName,
+      state,
+      country,
+      displayLabel: item.display_name,
+      lat: Number(lat.toFixed(4)),
+      lon: Number(lon.toFixed(4)),
+      tz,
+      isRemote: true,
+    }
+  })
+}
+
 
