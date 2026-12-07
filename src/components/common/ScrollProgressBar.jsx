@@ -13,8 +13,7 @@ export default function ScrollProgressBar() {
     <motion.div
       style={{
         scaleX,
-        background:
-          'linear-gradient(90deg, #f43f5e 0%, #fb923c 17%, #facc15 34%, #34d399 52%, #38bdf8 70%, #6366f1 85%, #d946ef 100%)',
+        background: 'linear-gradient(90deg, #c2410c 0%, #f59e0b 52%, #9f1239 100%)',
       }}
       className="fixed top-0 left-0 right-0 h-[3.5px] origin-left z-50 pointer-events-none"
       aria-hidden="true"

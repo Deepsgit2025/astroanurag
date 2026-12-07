@@ -29,35 +29,35 @@ function contrastRatio(hex1, hex2) {
 }
 
 const tokenPairs = [
-  // Normal body text on Full Black Starry Night backgrounds (min 4.5:1)
-  { name: 'Ink text (#f8fafc) on deep black background (#05050a)', text: '#f8fafc', bg: '#05050a', min: 4.5 },
-  { name: 'Ink text (#f8fafc) on obsidian card surface (#0d0f1a)', text: '#f8fafc', bg: '#0d0f1a', min: 4.5 },
-  { name: 'Muted text (#cbd5e1) on deep black background (#05050a)', text: '#cbd5e1', bg: '#05050a', min: 4.5 },
-  { name: 'Muted text (#cbd5e1) on obsidian card surface (#0d0f1a)', text: '#cbd5e1', bg: '#0d0f1a', min: 4.5 },
-  { name: 'Primary gold (#f59e0b) on deep black background (#05050a)', text: '#f59e0b', bg: '#05050a', min: 4.5 },
-  { name: 'Primary gold (#f59e0b) on obsidian card surface (#0d0f1a)', text: '#f59e0b', bg: '#0d0f1a', min: 4.5 },
+  // Normal body text on Dharmik Bhagwa Ivory & White backgrounds (min 4.5:1)
+  { name: 'Ink text (#2a1205) on sacred ivory background (#fffaf2)', text: '#2a1205', bg: '#fffaf2', min: 4.5 },
+  { name: 'Ink text (#2a1205) on white surface (#ffffff)', text: '#2a1205', bg: '#ffffff', min: 4.5 },
+  { name: 'Muted text (#5c3d2e) on sacred ivory background (#fffaf2)', text: '#5c3d2e', bg: '#fffaf2', min: 4.5 },
+  { name: 'Muted text (#5c3d2e) on white surface (#ffffff)', text: '#5c3d2e', bg: '#ffffff', min: 4.5 },
+  { name: 'Primary Bhagwa (#9a3412) on sacred ivory background (#fffaf2)', text: '#9a3412', bg: '#fffaf2', min: 4.5 },
+  { name: 'Primary Bhagwa (#9a3412) on white surface (#ffffff)', text: '#9a3412', bg: '#ffffff', min: 4.5 },
 
-  // Celestial Starlight Accents on dark backgrounds
-  { name: 'Accent rose (#fb7185) text on obsidian surface (#0d0f1a)', text: '#fb7185', bg: '#0d0f1a', min: 4.5 },
-  { name: 'Accent rose (#fb7185) text on deep black (#05050a)', text: '#fb7185', bg: '#05050a', min: 4.5 },
-  { name: 'Accent violet (#c4b5fd) text on obsidian surface (#0d0f1a)', text: '#c4b5fd', bg: '#0d0f1a', min: 4.5 },
-  { name: 'Accent violet (#c4b5fd) text on deep black (#05050a)', text: '#c4b5fd', bg: '#05050a', min: 4.5 },
-  { name: 'Accent teal (#2dd4bf) text on obsidian surface (#0d0f1a)', text: '#2dd4bf', bg: '#0d0f1a', min: 4.5 },
-  { name: 'Accent teal (#2dd4bf) text on deep black (#05050a)', text: '#2dd4bf', bg: '#05050a', min: 4.5 },
+  // Dharmik Accents on light backgrounds
+  { name: 'Kumkum rose (#9f1239) text on white surface (#ffffff)', text: '#9f1239', bg: '#ffffff', min: 4.5 },
+  { name: 'Kumkum rose (#9f1239) text on sacred ivory (#fffaf2)', text: '#9f1239', bg: '#fffaf2', min: 4.5 },
+  { name: 'Spiritual plum (#6b21a8) text on white surface (#ffffff)', text: '#6b21a8', bg: '#ffffff', min: 4.5 },
+  { name: 'Spiritual plum (#6b21a8) text on sacred ivory (#fffaf2)', text: '#6b21a8', bg: '#fffaf2', min: 4.5 },
+  { name: 'Tulsi teal (#0f766e) text on white surface (#ffffff)', text: '#0f766e', bg: '#ffffff', min: 4.5 },
+  { name: 'Tulsi teal (#0f766e) text on sacred ivory (#fffaf2)', text: '#0f766e', bg: '#fffaf2', min: 4.5 },
 
-  // Primary button gradient with white text
-  { name: 'White text on primary button gradient start (#b45309)', text: '#ffffff', bg: '#b45309', min: 4.5 },
-  { name: 'White text on primary button gradient end (#92400e)', text: '#ffffff', bg: '#92400e', min: 4.5 },
+  // Primary Bhagwa button gradient with white text
+  { name: 'White text on Bhagwa button start (#c2410c)', text: '#ffffff', bg: '#c2410c', min: 4.5 },
+  { name: 'White text on Bhagwa button end (#9a3412)', text: '#ffffff', bg: '#9a3412', min: 4.5 },
 
-  // Dark showcase sections with white and lilac text
-  { name: 'White text on dark section start (#0a0b16)', text: '#ffffff', bg: '#0a0b16', min: 4.5 },
-  { name: 'White text on pure midnight end (#030408)', text: '#ffffff', bg: '#030408', min: 4.5 },
-  { name: 'Lilac text (#e9defa) on dark section start (#0a0b16)', text: '#e9defa', bg: '#0a0b16', min: 4.5 },
-  { name: 'Lilac text (#e9defa) on pure midnight end (#030408)', text: '#e9defa', bg: '#030408', min: 4.5 },
+  // Sacred Maroon-Bhagwa feature sections with white and haldi-gold text
+  { name: 'White text on dark Bhagwa section start (#4a1808)', text: '#ffffff', bg: '#4a1808', min: 4.5 },
+  { name: 'White text on dark Bhagwa section end (#2b0c04)', text: '#ffffff', bg: '#2b0c04', min: 4.5 },
+  { name: 'Haldi gold text (#fde68a) on dark Bhagwa start (#4a1808)', text: '#fde68a', bg: '#4a1808', min: 4.5 },
+  { name: 'Haldi gold text (#fde68a) on dark Bhagwa end (#2b0c04)', text: '#fde68a', bg: '#2b0c04', min: 4.5 },
 
   // Interactive states: placeholder, focus
-  { name: 'Placeholder text (#94a3b8) on obsidian surface (#0d0f1a)', text: '#94a3b8', bg: '#0d0f1a', min: 4.5 },
-  { name: 'Focus ring color (#f59e0b) against deep black (#05050a)', text: '#f59e0b', bg: '#05050a', min: 3.0 },
+  { name: 'Placeholder text (#6b5244) on white surface (#ffffff)', text: '#6b5244', bg: '#ffffff', min: 4.5 },
+  { name: 'Focus ring color (#9a3412) against sacred ivory (#fffaf2)', text: '#9a3412', bg: '#fffaf2', min: 3.0 },
 ]
 
 console.log('------------------------------------------------------------')

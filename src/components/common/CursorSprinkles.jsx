@@ -1,13 +1,11 @@
 import React, { useEffect, useRef } from 'react'
 
 const SPRINKLE_COLORS = [
-  '#f43f5e', // Rose
-  '#fb923c', // Orange
-  '#facc15', // Yellow/Gold
-  '#34d399', // Emerald
-  '#38bdf8', // Sky Blue
-  '#818cf8', // Indigo
-  '#e879f9', // Violet/Magenta
+  '#ea580c', // Bhagwa / Saffron
+  '#f59e0b', // Marigold Gold
+  '#d97706', // Haldi Amber
+  '#be123c', // Kumkum Rose
+  '#b45309', // Sandalwood Copper
 ]
 
 export default function CursorSprinkles() {
