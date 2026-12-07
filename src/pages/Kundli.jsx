@@ -88,9 +88,9 @@ export default function Kundli() {
     }
   }, [citySearch, isCityDropdownOpen])
 
-  // Filter cities for autocomplete
+  // Filter cities for autocomplete (including spelling aliases such as Visidha -> Vidisha)
   const filteredCities = citiesDirectory.filter((c) =>
-    `${c.name} ${c.state} ${c.country}`.toLowerCase().includes(citySearch.toLowerCase())
+    `${c.name} ${c.state} ${c.country} ${c.aliases || ''}`.toLowerCase().includes(citySearch.toLowerCase())
   )
 
   const handleCalculate = (e) => {
