@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { useBooking } from '../context/BookingContext'
 import { siteContent } from '../data/content'
 import RouteTransition from '../components/common/RouteTransition'
+import BrochureSection from '../components/common/BrochureSection'
 import {
   Orbit,
   Hash,
@@ -295,6 +296,9 @@ export default function Services() {
             })}
           </div>
 
+          <div className="mt-16">
+            <BrochureSection />
+          </div>
         </div>
       </div>
     </RouteTransition>

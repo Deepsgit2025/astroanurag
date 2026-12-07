@@ -67,6 +67,23 @@ function buildAssistantReply(query, lang, sky) {
     }
   }
 
+  // 3.5. ResetYourSoul / Brochure / Self Transformation / Inner Child / Yog Dhara
+  if (
+    /brochure|pdf|resetyoursoul|reset your soul|yog dhara|transformation|inner child|self love|hypnotherapy|ब्रोशर|पीडीएफ|इनर चाइल्ड|योग धारा/.test(
+      q
+    )
+  ) {
+    return {
+      text: isHi
+        ? `ResetYourSoul & Yog Dhara द्वारा "सेल्फ़ ट्रांसफ़ॉर्मेशन प्रोग्राम" (13 मॉड्यूल: अवचेतन मन, इनर चाइल्ड हीलिंग, सेल्फ़ लव, चक्र संरेखण, NLP, हिप्नोथेरेपी एवं ध्यान) का आधिकारिक ब्रोशर वेबसाइट पर उपलब्ध है। संपर्क: +91 92434 19282 / +91 75665 78458।`
+        : `The ResetYourSoul & Yog Dhara "Self Transformation Program" (13 modules covering Subconscious Mind, Inner Child Healing, Self Love, Chakra Alignment, NLP, Hypnotherapy & Meditation) is available directly on our Services & Home pages. Contact: +91 92434 19282 / +91 75665 78458.`,
+      actions: [
+        { label: isHi ? 'ब्रोशर PDF देखें' : 'View Brochure PDF', href: '/resetyoursoul-brochure.pdf' },
+        { label: isHi ? 'सेवाएं पृष्ठ' : 'Services Page', to: '/services' },
+      ],
+    }
+  }
+
   // 4. Vastu / Color Therapy / Aura / Chakra / Energy Healing
   if (
     /vastu|color|colour|aura|chakra|energy|healing|nlp|spiritual|वास्तु|कलर|रंग|ऑरा|चक्र|ऊर्जा/.test(
