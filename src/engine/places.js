@@ -1,7 +1,8 @@
 // src/engine/places.js
-// Searchable directory of 480+ Indian and global cities, districts, and towns with coordinates and timezones
+// Searchable directory of 5,300+ Indian and global cities, districts, and minor towns with coordinates and timezones
+import worldCitiesRaw from '../data/worldCities.json'
 
-export const citiesDirectory = [
+const curatedCities = [
   // Madhya Pradesh / Central India & Vidisha Region
   { name: 'Indore', state: 'Madhya Pradesh', country: 'India', lat: 22.7196, lon: 75.8577, tz: 5.5 },
   { name: 'Gautampura', state: 'Madhya Pradesh', country: 'India', lat: 22.9873, lon: 75.5249, tz: 5.5 },
@@ -11,7 +12,7 @@ export const citiesDirectory = [
   { name: 'Pithampur', state: 'Madhya Pradesh', country: 'India', lat: 22.6075, lon: 75.6836, tz: 5.5 },
   { name: 'Bhopal', state: 'Madhya Pradesh', country: 'India', lat: 23.2599, lon: 77.4126, tz: 5.5 },
   { name: 'Mandideep', state: 'Madhya Pradesh', country: 'India', lat: 23.0956, lon: 77.5217, tz: 5.5 },
-  { name: 'Vidisha', aliases: 'Visidha Bhelsa Besnagar', state: 'Madhya Pradesh', country: 'India', lat: 23.5251, lon: 77.8081, tz: 5.5 },
+  { name: 'Vidisha', aliases: 'Visidha Pvuisidha Vidhisha Bhelsa Besnagar', state: 'Madhya Pradesh', country: 'India', lat: 23.5251, lon: 77.8081, tz: 5.5 },
   { name: 'Ganj Basoda', aliases: 'Visidha Vidisha', state: 'Madhya Pradesh', country: 'India', lat: 23.8543, lon: 77.9347, tz: 5.5 },
   { name: 'Sironj', aliases: 'Visidha Vidisha', state: 'Madhya Pradesh', country: 'India', lat: 24.1032, lon: 77.6908, tz: 5.5 },
   { name: 'Kurwai', aliases: 'Visidha Vidisha', state: 'Madhya Pradesh', country: 'India', lat: 24.1322, lon: 78.0402, tz: 5.5 },
@@ -571,6 +572,21 @@ export const citiesDirectory = [
   { name: 'Sao Paulo', state: 'SP', country: 'Brazil', lat: -23.5505, lon: -46.6333, tz: -3 },
   { name: 'Mexico City', state: 'CDMX', country: 'Mexico', lat: 19.4326, lon: -99.1332, tz: -6 },
 ]
+
+// Merge curated towns (with aliases) and 5,200+ Indian & global cities without duplicates
+const seenCityKeys = new Set(
+  curatedCities.map((c) => `${c.name.toLowerCase()}|${c.state.toLowerCase()}|${c.country.toLowerCase()}`)
+)
+
+export const citiesDirectory = [...curatedCities]
+for (const row of worldCitiesRaw) {
+  const [name, state, country, lat, lon, tz, aliases] = row
+  const key = `${name.toLowerCase()}|${state.toLowerCase()}|${country.toLowerCase()}`
+  if (!seenCityKeys.has(key)) {
+    seenCityKeys.add(key)
+    citiesDirectory.push(aliases ? { name, state, country, lat, lon, tz, aliases } : { name, state, country, lat, lon, tz })
+  }
+}
 
 /**
  * Compute numeric UTC offset in hours from an IANA timezone string (e.g. "Asia/Kolkata" -> 5.5)

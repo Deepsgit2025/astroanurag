@@ -89,10 +89,22 @@ export default function Kundli() {
     }
   }, [citySearch, isCityDropdownOpen])
 
-  // Filter cities for autocomplete (including spelling aliases such as Visidha -> Vidisha)
-  const filteredCities = citiesDirectory.filter((c) =>
-    `${c.name} ${c.state} ${c.country} ${c.aliases || ''}`.toLowerCase().includes(citySearch.toLowerCase())
-  )
+  // Filter cities for autocomplete (including spelling aliases such as Visidha/Pvuisidha -> Vidisha)
+  const qLower = citySearch.trim().toLowerCase()
+  const filteredCities = citiesDirectory
+    .filter((c) =>
+      `${c.name} ${c.state} ${c.country} ${c.aliases || ''}`.toLowerCase().includes(qLower)
+    )
+    .sort((a, b) => {
+      if (!qLower) return 0
+      const aName = a.name.toLowerCase()
+      const bName = b.name.toLowerCase()
+      const aAlias = (a.aliases || '').toLowerCase()
+      const bAlias = (b.aliases || '').toLowerCase()
+      const aStarts = aName.startsWith(qLower) || aAlias.includes(qLower) ? 1 : 0
+      const bStarts = bName.startsWith(qLower) || bAlias.includes(qLower) ? 1 : 0
+      return bStarts - aStarts
+    })
 
   const handleCalculate = (e) => {
     e.preventDefault()

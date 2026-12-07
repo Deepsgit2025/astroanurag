@@ -28,6 +28,17 @@
 
   body {
     background-color: var(--color-bg);
+    background-image: linear-gradient(
+      135deg,
+      #ffe4e6 0%,
+      #ffedd5 18%,
+      #fef9c3 36%,
+      #d1fae5 54%,
+      #e0f2fe 72%,
+      #e0e7ff 86%,
+      #fae8ff 100%
+    );
+    background-attachment: fixed;
     color: var(--color-ink);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     overflow-x: hidden;
