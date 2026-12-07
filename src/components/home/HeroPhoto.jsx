@@ -82,7 +82,7 @@ export default function HeroPhoto({ className = '' }) {
     'sagittarius', 'capricorn', 'aquarius', 'pisces',
   ]
 
-  const activeSrc = customCutoutUrl || '/anurag-portrait.png'
+  const activeSrc = customCutoutUrl || '/anurag-award-cover.jpg'
 
   return (
     <motion.div
@@ -91,8 +91,8 @@ export default function HeroPhoto({ className = '' }) {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className={`relative flex flex-col items-center justify-center ${className}`}
     >
-      {/* Gentle 8px Floating Wrapper */}
-      <div className="relative w-[250px] sm:w-[320px] md:w-[360px] h-[330px] sm:h-[420px] md:h-[460px] flex items-center justify-center animate-float-slow">
+      {/* Gentle Floating Wrapper */}
+      <div className="relative w-full max-w-[360px] sm:max-w-[460px] md:max-w-[520px] flex items-center justify-center animate-float-slow">
         {/* Large Rotating Thin Zodiac Ring Behind Composition */}
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[288px] sm:w-[396px] md:w-[464px] h-[288px] sm:h-[396px] md:h-[464px] rounded-full border border-dashed border-primary/35 animate-spin-slow will-change-transform pointer-events-none select-none -z-10"
@@ -125,23 +125,20 @@ export default function HeroPhoto({ className = '' }) {
           <div className="absolute bottom-[16%] left-[0%] w-3.5 h-3.5 rounded-full bg-accent-violet shadow-md animate-pulse" />
         </div>
 
-        {/* Clean Tall Editorial Arch Frame (No text overlay on photo) */}
+        {/* Main Cover Landscape Frame (No cropping of award plaque or subjects) */}
         <div
-          className="relative w-[224px] sm:w-[290px] md:w-[324px] h-[300px] sm:h-[388px] md:h-[430px] overflow-hidden shadow-photo border-2 border-white bg-surface ring-1 ring-border"
-          style={{
-            borderRadius: '999px 999px 28px 28px',
-          }}
+          className="relative w-full aspect-[3/2] overflow-hidden shadow-photo border-2 border-white bg-surface ring-1 ring-primary/25 rounded-3xl"
         >
           {!imgError ? (
             <img
               src={activeSrc}
-              alt="Anurag Tiwari, Vedic astrologer and spiritual guide in Indore"
-              width="324"
-              height="430"
+              alt="Pt. Anurag Tiwari receiving The India Influencer Awards 2026 honor"
+              width="520"
+              height="347"
               loading="eager"
               decoding="async"
               onError={() => setImgError(true)}
-              className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+              className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-cream">
@@ -154,8 +151,7 @@ export default function HeroPhoto({ className = '' }) {
 
           {/* Subtle Inner Frame */}
           <div
-            className="absolute inset-2 border border-white/45 pointer-events-none"
-            style={{ borderRadius: '999px 999px 22px 22px' }}
+            className="absolute inset-2 border border-white/45 rounded-2xl pointer-events-none"
             aria-hidden="true"
           />
         </div>
