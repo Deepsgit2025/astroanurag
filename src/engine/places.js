@@ -123,58 +123,97 @@ export const citiesDirectory = [
 ]
 
 /**
- * Live worldwide geocoding lookup via OpenStreetMap Nominatim
- * Returns formatted place objects for any city, town, or village globally.
+ * Compute numeric UTC offset in hours from an IANA timezone string (e.g. "Asia/Kolkata" -> 5.5)
+ */
+function getUtcOffsetHours(timeZone, fallbackLon = 0, countryCode = '') {
+  const cc = (countryCode || '').toLowerCase()
+  if (cc === 'in') return 5.5
+  if (cc === 'np') return 5.75
+  if (timeZone) {
+    try {
+      const now = new Date()
+      const utcDate = new Date(now.toLocaleString('en-US', { timeZone: 'UTC' }))
+      const tzDate = new Date(now.toLocaleString('en-US', { timeZone }))
+      const diffHours = (tzDate.getTime() - utcDate.getTime()) / (3600 * 1000)
+      if (!Number.isNaN(diffHours)) return Math.round(diffHours * 4) / 4
+    } catch (e) {
+      // Fall back to longitude estimate
+    }
+  }
+  return Math.round((fallbackLon / 15) * 2) / 2
+}
+
+/**
+ * Live worldwide geocoding lookup via Open-Meteo Geocoding API + Photon OSM fallback
+ * CORS-friendly, fast, and works for any city, town, or village globally.
  */
 export async function searchPlacesWorldwide(query, signal) {
   const q = (query || '').trim()
-  if (q.length < 3) return []
+  if (q.length < 2) return []
 
-  const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=8&q=${encodeURIComponent(q)}`
-  const res = await fetch(url, {
-    signal,
-    headers: { Accept: 'application/json' },
-  })
-  if (!res.ok) return []
-
-  const data = await res.json()
-  if (!Array.isArray(data)) return []
-
-  return data.map((item) => {
-    const lat = parseFloat(item.lat)
-    const lon = parseFloat(item.lon)
-    const addr = item.address || {}
-    const countryCode = (addr.country_code || '').toLowerCase()
-    const country = addr.country || 'World'
-    const state = addr.state || addr.region || addr.county || ''
-    const placeName =
-      addr.city ||
-      addr.town ||
-      addr.village ||
-      addr.suburb ||
-      addr.county ||
-      item.name ||
-      item.display_name.split(',')[0]
-
-    // Exact IST for India; solar-longitude 0.5h approximation elsewhere
-    const tz =
-      countryCode === 'in'
-        ? 5.5
-        : countryCode === 'np'
-        ? 5.75
-        : Math.round((lon / 15) * 2) / 2
-
-    return {
-      name: placeName,
-      state,
-      country,
-      displayLabel: item.display_name,
-      lat: Number(lat.toFixed(4)),
-      lon: Number(lon.toFixed(4)),
-      tz,
-      isRemote: true,
+  // 1. Primary: Open-Meteo Geocoding API (CORS-enabled, exact IANA timezone)
+  try {
+    const omUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=en&format=json`
+    const omRes = await fetch(omUrl, { signal })
+    if (omRes.ok) {
+      const omData = await omRes.json()
+      if (Array.isArray(omData?.results) && omData.results.length > 0) {
+        return omData.results.map((item) => {
+          const lat = Number(item.latitude)
+          const lon = Number(item.longitude)
+          const state = item.admin1 || item.admin2 || ''
+          const country = item.country || 'World'
+          const tz = getUtcOffsetHours(item.timezone, lon, item.country_code)
+          const parts = [item.name, state, country].filter(Boolean)
+          return {
+            name: item.name,
+            state,
+            country,
+            displayLabel: parts.join(', '),
+            lat: Number(lat.toFixed(4)),
+            lon: Number(lon.toFixed(4)),
+            tz,
+            isRemote: true,
+          }
+        })
+      }
     }
-  })
+  } catch (err) {
+    if (err.name === 'AbortError') throw err
+  }
+
+  // 2. Fallback: Photon OSM Geocoder (CORS-enabled, great for small villages & towns)
+  try {
+    const phUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8`
+    const phRes = await fetch(phUrl, { signal })
+    if (!phRes.ok) return []
+    const phData = await phRes.json()
+    if (!Array.isArray(phData?.features)) return []
+
+    return phData.features.map((feat) => {
+      const [lon, lat] = feat.geometry?.coordinates || [0, 0]
+      const props = feat.properties || {}
+      const placeName = props.name || props.city || props.town || props.village || q
+      const state = props.state || props.county || ''
+      const country = props.country || 'World'
+      const tz = getUtcOffsetHours(null, lon, props.countrycode)
+      const parts = [placeName, state, country].filter(Boolean)
+
+      return {
+        name: placeName,
+        state,
+        country,
+        displayLabel: parts.join(', '),
+        lat: Number(Number(lat).toFixed(4)),
+        lon: Number(Number(lon).toFixed(4)),
+        tz,
+        isRemote: true,
+      }
+    })
+  } catch (err) {
+    if (err.name === 'AbortError') throw err
+    return []
+  }
 }
 
 

@@ -60,10 +60,10 @@ export default function Kundli() {
     return () => document.removeEventListener('mousedown', handleOutside)
   }, [])
 
-  // Debounced live worldwide map search via OpenStreetMap Nominatim
+  // Debounced live worldwide map search via Open-Meteo + Photon OSM
   useEffect(() => {
     const q = citySearch.trim()
-    if (!isCityDropdownOpen || q.length < 3) {
+    if (!isCityDropdownOpen || q.length < 2) {
       setRemoteCities([])
       setIsSearchingMap(false)
       return
@@ -279,6 +279,7 @@ export default function Kundli() {
                                 key={`${c.name}-${c.state}-${c.country}`}
                                 onClick={() => {
                                   setSelectedCity(c)
+                                  setCitySearch('')
                                   setIsCityDropdownOpen(false)
                                 }}
                                 className="px-3 py-1.5 rounded-lg text-xs hover:bg-gold-light cursor-pointer text-ink flex items-center justify-between gap-2"
@@ -295,7 +296,7 @@ export default function Kundli() {
                         </div>
                       )}
 
-                      {citySearch.trim().length >= 3 && (
+                      {citySearch.trim().length >= 2 && (
                         <div className="pt-2 border-t border-border">
                           <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
                             <Globe className="w-3 h-3" />
@@ -316,6 +317,7 @@ export default function Kundli() {
                                   key={`remote-${i}-${rc.lat}-${rc.lon}`}
                                   onClick={() => {
                                     setSelectedCity(rc)
+                                    setCitySearch('')
                                     setIsCityDropdownOpen(false)
                                   }}
                                   className="px-3 py-1.5 rounded-lg text-xs hover:bg-gold-light cursor-pointer text-ink flex flex-col"
