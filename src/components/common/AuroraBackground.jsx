@@ -46,51 +46,65 @@ export default function AuroraBackground() {
 
   if (prefersReduced) {
     return (
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10 opacity-40">
-        <div className="absolute top-[10%] left-[-5%] w-[480px] h-[480px] rounded-full bg-[#B07D3A]/18 blur-[90px]" />
-        <div className="absolute top-[25%] right-[-5%] w-[520px] h-[520px] rounded-full bg-[#45223B]/14 blur-[100px]" />
-        <div className="absolute top-[55%] left-[10%] w-[500px] h-[500px] rounded-full bg-[#16173A]/15 blur-[100px]" />
-        <div className="absolute bottom-[5%] right-[10%] w-[460px] h-[460px] rounded-full bg-[#2A4E63]/16 blur-[90px]" />
+      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10 opacity-45">
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 12% 18%, rgba(244, 63, 94, 0.16), transparent 42%), radial-gradient(circle at 40% 10%, rgba(251, 146, 60, 0.15), transparent 40%), radial-gradient(circle at 72% 22%, rgba(250, 204, 21, 0.15), transparent 42%), radial-gradient(circle at 88% 55%, rgba(52, 211, 153, 0.16), transparent 44%), radial-gradient(circle at 55% 78%, rgba(56, 189, 248, 0.16), transparent 45%), radial-gradient(circle at 18% 82%, rgba(168, 85, 247, 0.16), transparent 45%)',
+          }}
+        />
       </div>
     )
   }
 
   return (
     <div
-      className="fixed inset-0 pointer-events-none overflow-hidden -z-10 select-none opacity-55"
+      className="fixed inset-0 pointer-events-none overflow-hidden -z-10 select-none opacity-65"
       aria-hidden="true"
     >
-      {/* Cursor-Reactive Celestial Aura (Desktop) */}
+      {/* Cursor-Reactive Rainbow Prism Aura (Desktop) */}
       <motion.div
-        style={{ x: smoothX, y: smoothY }}
-        className="hidden md:block fixed top-0 left-0 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-[#B07D3A]/18 via-[#45223B]/12 to-[#2A4E63]/18 blur-[90px]"
+        style={{
+          x: smoothX,
+          y: smoothY,
+          background:
+            'conic-gradient(from 0deg, rgba(244,63,94,0.18), rgba(251,146,60,0.18), rgba(250,204,21,0.18), rgba(52,211,153,0.18), rgba(56,189,248,0.18), rgba(129,140,248,0.18), rgba(232,121,249,0.18), rgba(244,63,94,0.18))',
+        }}
+        className="hidden md:block fixed top-0 left-0 w-[420px] h-[420px] rounded-full blur-[95px]"
       />
 
-      {/* Lightweight static gradient for mobile performance */}
-      <div className="md:hidden absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(176,125,58,0.14),transparent_45%),radial-gradient(circle_at_85%_75%,rgba(42,78,99,0.14),transparent_50%)]" />
+      {/* Full-Spectrum Rainbow Wash for Mobile */}
+      <div
+        className="md:hidden absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 15% 15%, rgba(244,63,94,0.14), transparent 42%), radial-gradient(circle at 85% 22%, rgba(250,204,21,0.14), transparent 42%), radial-gradient(circle at 20% 58%, rgba(52,211,153,0.14), transparent 44%), radial-gradient(circle at 82% 82%, rgba(139,92,246,0.16), transparent 46%)',
+        }}
+      />
 
-      {/* Antique Gold Orb */}
+      {/* Rainbow Band 1: Rose & Coral */}
       <motion.div
         style={{ x: saffronX, y: saffronY, scale: saffronScale }}
-        className="hidden md:block absolute top-[5%] -left-[10%] w-[540px] h-[540px] rounded-full bg-[#B07D3A]/20 blur-[100px]"
+        className="hidden md:block absolute top-[2%] -left-[8%] w-[520px] h-[520px] rounded-full bg-gradient-to-br from-[#fb7185]/22 to-[#fb923c]/20 blur-[105px]"
       />
 
-      {/* Deep Plum Orb */}
+      {/* Rainbow Band 2: Amber & Emerald */}
       <motion.div
         style={{ x: roseX, y: roseY, scale: roseScale }}
-        className="hidden md:block absolute top-[22%] -right-[10%] w-[580px] h-[580px] rounded-full bg-[#45223B]/16 blur-[110px]"
+        className="hidden md:block absolute top-[18%] -right-[8%] w-[560px] h-[560px] rounded-full bg-gradient-to-br from-[#facc15]/20 to-[#34d399]/20 blur-[110px]"
       />
 
-      {/* Midnight Indigo Orb */}
+      {/* Rainbow Band 3: Sky & Indigo */}
       <motion.div
         style={{ x: violetX, y: violetY, scale: violetScale }}
-        className="hidden md:block absolute top-[50%] left-[5%] w-[620px] h-[620px] rounded-full bg-[#16173A]/16 blur-[120px]"
+        className="hidden md:block absolute top-[48%] left-[4%] w-[600px] h-[600px] rounded-full bg-gradient-to-br from-[#38bdf8]/20 to-[#818cf8]/20 blur-[115px]"
       />
 
-      {/* Celestial Teal Orb */}
+      {/* Rainbow Band 4: Violet & Magenta */}
       <motion.div
         style={{ x: tealX, y: tealY, scale: tealScale }}
-        className="hidden md:block absolute bottom-[10%] right-[5%] w-[520px] h-[520px] rounded-full bg-[#2A4E63]/18 blur-[100px]"
+        className="hidden md:block absolute bottom-[6%] right-[4%] w-[540px] h-[540px] rounded-full bg-gradient-to-br from-[#a855f7]/20 to-[#ec4899]/18 blur-[105px]"
       />
     </div>
   )

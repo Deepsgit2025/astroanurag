@@ -1,6 +1,14 @@
 import React, { useEffect, useRef } from 'react'
 
-const SPRINKLE_COLORS = ['#f59e0b', '#b0245f', '#5b3ba8', '#ecc17c', '#0f766e']
+const SPRINKLE_COLORS = [
+  '#f43f5e', // Rose
+  '#fb923c', // Orange
+  '#facc15', // Yellow/Gold
+  '#34d399', // Emerald
+  '#38bdf8', // Sky Blue
+  '#818cf8', // Indigo
+  '#e879f9', // Violet/Magenta
+]
 
 export default function CursorSprinkles() {
   const canvasRef = useRef(null)
