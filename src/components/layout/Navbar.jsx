@@ -75,7 +75,7 @@ export default function Navbar() {
         <div className="hidden sm:flex items-center gap-2.5 shrink-0">
           <button
             onClick={toggleLang}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-border bg-white text-ink hover:border-primary hover:text-primary transition-colors shadow-soft"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-border bg-surface text-ink hover:border-primary hover:text-primary transition-colors shadow-soft"
             aria-label="Switch site language"
             title={lang === 'en' ? 'हिन्दी में बदलें' : 'Switch to English'}
           >
@@ -99,7 +99,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2 lg:hidden">
           <button
             onClick={toggleLang}
-            className="px-3 py-1.5 rounded-full text-xs font-semibold border border-border bg-white text-ink hover:border-primary transition-colors"
+            className="px-3 py-1.5 rounded-full text-xs font-semibold border border-border bg-surface text-ink hover:border-primary transition-colors"
             aria-label="Toggle language"
           >
             {t(nav.toggleLang)}
@@ -107,7 +107,7 @@ export default function Navbar() {
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-2 text-ink hover:text-primary rounded-xl border border-border bg-white focus:outline-none"
+            className="p-2 text-ink hover:text-primary rounded-xl border border-border bg-surface focus:outline-none"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -142,7 +142,7 @@ export default function Navbar() {
                       className={`block px-4 py-2.5 rounded-xl text-sm font-semibold tracking-wide transition-colors ${
                         isActive
                           ? 'bg-ink text-white'
-                          : 'text-ink/85 hover:bg-white hover:text-primary'
+                          : 'text-ink/85 hover:bg-surface hover:text-primary'
                       }`}
                     >
                       {link.label}

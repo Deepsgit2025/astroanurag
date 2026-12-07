@@ -77,7 +77,7 @@ export default function HighlightsGallery({ showAboutLink = false }) {
               viewport={{ once: true, margin: '-30px' }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
               whileHover={{ y: -5 }}
-              className="card-clean overflow-hidden flex flex-col bg-white"
+              className="card-clean overflow-hidden flex flex-col bg-surface"
             >
               <div className="aspect-[4/5] w-full overflow-hidden bg-cream">
                 <img
@@ -88,7 +88,7 @@ export default function HighlightsGallery({ showAboutLink = false }) {
                   className={`w-full h-full object-cover ${item.objectPos} transition-transform duration-700 hover:scale-[1.04]`}
                 />
               </div>
-              <div className="p-4 sm:p-5 bg-white border-t border-border flex-1 flex flex-col justify-between">
+              <div className="p-4 sm:p-5 bg-surface border-t border-border flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="font-serif text-lg sm:text-xl font-semibold text-ink mb-1">
                     {lang === 'hi' ? item.title.hi : item.title.en}

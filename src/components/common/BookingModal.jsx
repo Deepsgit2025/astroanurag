@@ -131,7 +131,7 @@ export default function BookingModal() {
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl bg-white border border-border rounded-card shadow-soft-lg overflow-hidden my-auto max-h-[92dvh] flex flex-col"
+            className="relative w-full max-w-xl bg-surface border border-border rounded-card shadow-soft-lg overflow-hidden my-auto max-h-[92dvh] flex flex-col"
           >
             {/* Header */}
             <div className="bg-gradient-to-r from-[#2a1747] to-[#1b1033] text-white px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between shrink-0">
@@ -231,7 +231,7 @@ export default function BookingModal() {
                     className={`px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
                       form.mode === 'online'
                         ? 'bg-gold-light border-primary text-ink'
-                        : 'bg-white border-border text-muted hover:border-primary/40'
+                        : 'bg-surface border-border text-muted hover:border-primary/40'
                     }`}
                   >
                     <Video className="w-3.5 h-3.5 text-primary" />
@@ -243,7 +243,7 @@ export default function BookingModal() {
                     className={`px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
                       form.mode === 'inperson'
                         ? 'bg-gold-light border-primary text-ink'
-                        : 'bg-white border-border text-muted hover:border-primary/40'
+                        : 'bg-surface border-border text-muted hover:border-primary/40'
                     }`}
                   >
                     <MapPin className="w-3.5 h-3.5 text-primary" />
@@ -298,7 +298,7 @@ export default function BookingModal() {
                         className={`px-3 py-2 rounded-xl border text-[11px] font-medium text-center transition-all ${
                           active
                             ? 'bg-gold-light border-primary text-ink font-semibold'
-                            : 'bg-white border-border text-muted hover:border-primary/40'
+                            : 'bg-surface border-border text-muted hover:border-primary/40'
                         }`}
                       >
                         {lang === 'hi' ? slot.hi : slot.en}

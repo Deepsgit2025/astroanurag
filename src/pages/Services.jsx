@@ -273,7 +273,7 @@ export default function Services() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-white border border-border">
+                    <div className="p-4 rounded-2xl bg-surface border border-border">
                       <span className="font-bold text-ink uppercase tracking-wider text-[11px] block mb-1">
                         {lang === 'hi' ? 'आपको क्या प्राप्त होगा' : 'What You Receive'}
                       </span>
@@ -282,7 +282,7 @@ export default function Services() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-white border border-border">
+                    <div className="p-4 rounded-2xl bg-surface border border-border">
                       <span className="font-bold text-ink uppercase tracking-wider text-[11px] block mb-1">
                         {lang === 'hi' ? 'सत्र की अवधि व माध्यम' : 'How the Session Works'}
                       </span>

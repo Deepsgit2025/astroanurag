@@ -71,7 +71,7 @@ export default function About() {
             {/* Professional Portrait */}
             <div className="lg:col-span-5 flex justify-center">
               <div
-                className="relative w-72 sm:w-80 md:w-[340px] h-[390px] sm:h-[440px] rounded-card overflow-hidden shadow-photo border-2 border-white ring-1 ring-primary/20 bg-white"
+                className="relative w-72 sm:w-80 md:w-[340px] h-[390px] sm:h-[440px] rounded-card overflow-hidden shadow-photo border-2 border-white ring-1 ring-primary/20 bg-surface"
               >
                 <img
                   src="/anurag-professional.jpg"
@@ -153,7 +153,7 @@ export default function About() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {philosophy.steps.map((s) => (
-                <div key={s.number} className="p-6 rounded-2xl bg-white border border-border">
+                <div key={s.number} className="p-6 rounded-2xl bg-surface border border-border">
                   <div className="w-10 h-10 rounded-full bg-accent-violet/10 text-accent-violet font-serif font-bold text-lg flex items-center justify-center mb-4">
                     {s.number}
                   </div>
@@ -198,7 +198,7 @@ export default function About() {
                     className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                <div className="p-5 sm:p-6 bg-surface border-t border-border">
                   <h3 className="font-serif text-xl font-semibold text-ink mb-1">
                     {lang === 'hi' ? 'विशेष अतिथि एवं मीडिया संवाद' : 'Creator & Spiritual Dialogue'}
                   </h3>
@@ -227,7 +227,7 @@ export default function About() {
                     className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                <div className="p-5 sm:p-6 bg-surface border-t border-border">
                   <h3 className="font-serif text-xl font-semibold text-ink mb-1">
                     {lang === 'hi' ? 'आध्यात्मिक पॉडकास्ट एवं संवाद' : 'Podcast & Spiritual Dialogue'}
                   </h3>
@@ -256,7 +256,7 @@ export default function About() {
                     className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                <div className="p-5 sm:p-6 bg-surface border-t border-border">
                   <h3 className="font-serif text-xl font-semibold text-ink mb-1">
                     {lang === 'hi' ? 'वैदिक मार्गदर्शन एवं परामर्श' : 'Personal Guidance & Energy Sessions'}
                   </h3>
@@ -285,7 +285,7 @@ export default function About() {
                     className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                <div className="p-5 sm:p-6 bg-surface border-t border-border">
                   <h3 className="font-serif text-xl font-semibold text-ink mb-1">
                     {lang === 'hi' ? 'राष्ट्रीय सम्मेलन एवं विशिष्ट अतिथि भेंट' : 'Invited Conclave & Leadership Meet'}
                   </h3>
@@ -314,7 +314,7 @@ export default function About() {
                     className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                <div className="p-5 sm:p-6 bg-surface border-t border-border">
                   <h3 className="font-serif text-xl font-semibold text-ink mb-1">
                     {lang === 'hi' ? 'आध्यात्मिक संत एवं वैदिक संवाद' : 'Spiritual Leadership & Vedic Exchange'}
                   </h3>
@@ -343,7 +343,7 @@ export default function About() {
                     className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                <div className="p-5 sm:p-6 bg-surface border-t border-border">
                   <h3 className="font-serif text-xl font-semibold text-ink mb-1">
                     {lang === 'hi' ? 'राष्ट्रीय सम्मेलन एवं विशिष्ट अतिथि भेंट' : 'Invited Conclave & Leadership Meet'}
                   </h3>
@@ -372,7 +372,7 @@ export default function About() {
                     className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-5 sm:p-6 bg-white border-t border-border">
+                <div className="p-5 sm:p-6 bg-surface border-t border-border">
                   <h3 className="font-serif text-xl font-semibold text-ink mb-1">
                     {lang === 'hi' ? 'आध्यात्मिक संत एवं वैदिक संवाद' : 'Spiritual Leadership & Vedic Exchange'}
                   </h3>
@@ -395,7 +395,7 @@ export default function About() {
               {experience.credentials.map((c, i) => (
                 <span
                   key={i}
-                  className="px-4 py-2 rounded-full bg-white border border-border text-xs sm:text-sm font-medium text-ink shadow-soft"
+                  className="px-4 py-2 rounded-full bg-surface border border-border text-xs sm:text-sm font-medium text-ink shadow-soft"
                 >
                   {t(c)}
                 </span>

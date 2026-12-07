@@ -250,7 +250,7 @@ export default function GemstonePanel({ kundliResult }) {
                 className={`text-left rounded-2xl p-5 border transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-cream border-primary shadow-md ring-2 ring-primary/20'
-                    : 'bg-white border-border hover:border-primary/50 hover:bg-cream/40'
+                    : 'bg-surface border-border hover:border-primary/50 hover:bg-cream/40'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -343,14 +343,14 @@ export default function GemstonePanel({ kundliResult }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-white border border-border">
+          <div className="p-4 rounded-xl bg-surface border border-border">
             <strong className="block text-muted uppercase tracking-wider text-[10px] mb-1">
               {lang === 'hi' ? 'वजन (रत्ती / कैरेट)' : 'Recommended Weight'}
             </strong>
             <span className="font-bold text-ink text-sm">{activeItem.gem.ratti}</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-white border border-border">
+          <div className="p-4 rounded-xl bg-surface border border-border">
             <strong className="block text-muted uppercase tracking-wider text-[10px] mb-1">
               {lang === 'hi' ? 'धातु एवं उंगली' : 'Metal & Finger'}
             </strong>
@@ -361,14 +361,14 @@ export default function GemstonePanel({ kundliResult }) {
             </span>
           </div>
 
-          <div className="p-4 rounded-xl bg-white border border-border">
+          <div className="p-4 rounded-xl bg-surface border border-border">
             <strong className="block text-muted uppercase tracking-wider text-[10px] mb-1">
               {lang === 'hi' ? 'धारण दिवस एवं समय' : 'Auspicious Day & Time'}
             </strong>
             <span className="font-semibold text-ink">{activeItem.gem.day[lang]}</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-white border border-border">
+          <div className="p-4 rounded-xl bg-surface border border-border">
             <strong className="block text-muted uppercase tracking-wider text-[10px] mb-1">
               {lang === 'hi' ? 'उपरत्न (विकल्प)' : 'Uparatna (Substitute)'}
             </strong>
@@ -377,7 +377,7 @@ export default function GemstonePanel({ kundliResult }) {
             </span>
           </div>
 
-          <div className="p-4 rounded-xl bg-white border border-primary/25 sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-surface border border-primary/25 sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <strong className="block text-primary uppercase tracking-wider text-[10px] mb-1">
                 {lang === 'hi' ? 'प्राण-प्रतिष्ठा मंत्र (108 बार)' : 'Energizing Vedic Mantra (108 Chants)'}

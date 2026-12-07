@@ -37,7 +37,7 @@ export default function SouthIndianChart({
   ]
 
   return (
-    <div className={`card-clean p-5 flex flex-col items-center bg-white ${className}`}>
+    <div className={`card-clean p-5 flex flex-col items-center bg-surface ${className}`}>
       {title && (
         <div className="text-center mb-3">
           <h4 className="font-serif text-lg font-semibold text-ink">{title}</h4>

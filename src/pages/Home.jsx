@@ -121,7 +121,7 @@ export default function Home() {
                   transition={{ duration: 0.5 }}
                   className="inline-block mb-4"
                 >
-                  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-border text-primary text-xs uppercase tracking-widest font-semibold shadow-soft">
+                  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface border border-border text-primary text-xs uppercase tracking-widest font-semibold shadow-soft">
                     <Sparkles className="w-3.5 h-3.5 text-primary" />
                     <span>{t(hero.tag)}</span>
                   </span>
@@ -207,7 +207,7 @@ export default function Home() {
         <SectionWave fill="#ffffff" />
 
         {/* ==================== 2. SERVICES PREVIEW ==================== */}
-        <section className="py-14 sm:py-20 bg-white relative">
+        <section className="py-14 sm:py-20 bg-surface relative">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             
             <div className="text-center max-w-2xl mx-auto mb-14">
@@ -311,7 +311,7 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-border text-accent-violet text-xs uppercase tracking-widest font-semibold mb-3">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-surface border border-border text-accent-violet text-xs uppercase tracking-widest font-semibold mb-3">
                 <Compass className="w-3.5 h-3.5" />
                 <span>{t(philosophy.badge)}</span>
               </span>
@@ -427,7 +427,7 @@ export default function Home() {
         </section>
 
         {/* ==================== 5. EXPERIENCE & COMMUNITY ==================== */}
-        <section className="py-14 sm:py-20 bg-white relative">
+        <section className="py-14 sm:py-20 bg-surface relative">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             
             <div className="text-center max-w-2xl mx-auto mb-14">

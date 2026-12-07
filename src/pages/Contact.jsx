@@ -218,7 +218,7 @@ export default function Contact() {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder={lang === 'hi' ? 'उदा. राहुल शर्मा' : 'e.g. Rahul Sharma'}
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-border text-ink text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-surface border border-border text-ink text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                     />
                   </div>
 
@@ -232,7 +232,7 @@ export default function Contact() {
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder={lang === 'hi' ? 'उदा. 9876543210' : 'e.g. +91 98765 43210'}
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-border text-ink text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-surface border border-border text-ink text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                     />
                   </div>
 
@@ -244,7 +244,7 @@ export default function Contact() {
                     <select
                       value={form.topic}
                       onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-border text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-surface border border-border text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                     >
                       {topics.map((t) => (
                         <option key={t.id} value={t.id}>
@@ -270,7 +270,7 @@ export default function Contact() {
                             className={`px-3 py-2.5 rounded-xl border text-xs font-medium text-left transition-all ${
                               active
                                 ? 'bg-primary/10 border-primary text-ink font-semibold'
-                                : 'bg-white border-border text-muted hover:border-gold/50'
+                                : 'bg-surface border-border text-muted hover:border-gold/50'
                             }`}
                           >
                             {lang === 'hi' ? slot.hi : slot.en}
@@ -294,7 +294,7 @@ export default function Contact() {
                           ? 'उदा. जन्म विवरण: 15 मई 1990, 14:30, इंदौर...'
                           : 'e.g. Birth details: 15 May 1990, 14:30, Indore, career query...'
                       }
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-border text-ink text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-surface border border-border text-ink text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                     />
                   </div>
 

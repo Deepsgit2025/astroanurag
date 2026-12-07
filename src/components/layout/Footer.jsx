@@ -96,10 +96,10 @@ export default function Footer() {
                     href={c.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-cream/60 border border-border hover:border-primary/40 hover:bg-white transition-all"
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-cream/60 border border-border hover:border-primary/40 hover:bg-surface transition-all"
                   >
                     <span className="font-semibold text-ink">{t(c.platform)}</span>
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white border border-border text-primary font-bold">
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-surface border border-border text-primary font-bold">
                       {c.followers}
                     </span>
                   </a>
@@ -129,7 +129,7 @@ export default function Footer() {
 
           <button
             onClick={scrollToTop}
-            className="p-2.5 rounded-full bg-white border border-border text-ink hover:border-primary hover:text-primary transition-colors shadow-soft"
+            className="p-2.5 rounded-full bg-surface border border-border text-ink hover:border-primary hover:text-primary transition-colors shadow-soft"
             aria-label="Back to Top"
             title="Back to Top"
           >

@@ -29,35 +29,35 @@ function contrastRatio(hex1, hex2) {
 }
 
 const tokenPairs = [
-  // Normal body text on light backgrounds (min 4.5:1)
-  { name: 'Ink text (#16173A) on cream background', text: '#16173A', bg: '#fbf7f0', min: 4.5 },
-  { name: 'Ink text (#16173A) on white surface', text: '#16173A', bg: '#ffffff', min: 4.5 },
-  { name: 'Muted text (#443449) on cream background', text: '#443449', bg: '#fbf7f0', min: 4.5 },
-  { name: 'Muted text (#443449) on white surface', text: '#443449', bg: '#ffffff', min: 4.5 },
-  { name: 'Primary link/text on cream background', text: '#9a5b0f', bg: '#fbf7f0', min: 4.5 },
-  { name: 'Primary link/text on white surface', text: '#9a5b0f', bg: '#ffffff', min: 4.5 },
+  // Normal body text on Full Black Starry Night backgrounds (min 4.5:1)
+  { name: 'Ink text (#f8fafc) on deep black background (#05050a)', text: '#f8fafc', bg: '#05050a', min: 4.5 },
+  { name: 'Ink text (#f8fafc) on obsidian card surface (#0d0f1a)', text: '#f8fafc', bg: '#0d0f1a', min: 4.5 },
+  { name: 'Muted text (#cbd5e1) on deep black background (#05050a)', text: '#cbd5e1', bg: '#05050a', min: 4.5 },
+  { name: 'Muted text (#cbd5e1) on obsidian card surface (#0d0f1a)', text: '#cbd5e1', bg: '#0d0f1a', min: 4.5 },
+  { name: 'Primary gold (#f59e0b) on deep black background (#05050a)', text: '#f59e0b', bg: '#05050a', min: 4.5 },
+  { name: 'Primary gold (#f59e0b) on obsidian card surface (#0d0f1a)', text: '#f59e0b', bg: '#0d0f1a', min: 4.5 },
 
-  // Sagittarius Accent colours on light backgrounds
-  { name: 'Accent plum (#45223B) text on white surface', text: '#45223B', bg: '#ffffff', min: 4.5 },
-  { name: 'Accent plum (#45223B) text on cream background', text: '#45223B', bg: '#fbf7f0', min: 4.5 },
-  { name: 'Accent violet (#443449) text on white surface', text: '#443449', bg: '#ffffff', min: 4.5 },
-  { name: 'Accent violet (#443449) text on cream background', text: '#443449', bg: '#fbf7f0', min: 4.5 },
-  { name: 'Accent teal (#2A4E63) text on white surface', text: '#2A4E63', bg: '#ffffff', min: 4.5 },
-  { name: 'Accent teal (#2A4E63) text on cream background', text: '#2A4E63', bg: '#fbf7f0', min: 4.5 },
+  // Celestial Starlight Accents on dark backgrounds
+  { name: 'Accent rose (#fb7185) text on obsidian surface (#0d0f1a)', text: '#fb7185', bg: '#0d0f1a', min: 4.5 },
+  { name: 'Accent rose (#fb7185) text on deep black (#05050a)', text: '#fb7185', bg: '#05050a', min: 4.5 },
+  { name: 'Accent violet (#c4b5fd) text on obsidian surface (#0d0f1a)', text: '#c4b5fd', bg: '#0d0f1a', min: 4.5 },
+  { name: 'Accent violet (#c4b5fd) text on deep black (#05050a)', text: '#c4b5fd', bg: '#05050a', min: 4.5 },
+  { name: 'Accent teal (#2dd4bf) text on obsidian surface (#0d0f1a)', text: '#2dd4bf', bg: '#0d0f1a', min: 4.5 },
+  { name: 'Accent teal (#2dd4bf) text on deep black (#05050a)', text: '#2dd4bf', bg: '#05050a', min: 4.5 },
 
   // Primary button gradient with white text
-  { name: 'White text on primary button gradient start', text: '#ffffff', bg: '#a95e0c', min: 4.5 },
-  { name: 'White text on primary button gradient end', text: '#ffffff', bg: '#8f4f0a', min: 4.5 },
+  { name: 'White text on primary button gradient start (#b45309)', text: '#ffffff', bg: '#b45309', min: 4.5 },
+  { name: 'White text on primary button gradient end (#92400e)', text: '#ffffff', bg: '#92400e', min: 4.5 },
 
-  // Sagittarius Dark sections with white and lilac text
-  { name: 'White text on Sagittarius plum (#45223B)', text: '#ffffff', bg: '#45223B', min: 4.5 },
-  { name: 'White text on Sagittarius midnight (#16173A)', text: '#ffffff', bg: '#16173A', min: 4.5 },
-  { name: 'Lilac text (#e9defa) on Sagittarius plum (#45223B)', text: '#e9defa', bg: '#45223B', min: 4.5 },
-  { name: 'Lilac text (#e9defa) on Sagittarius midnight (#16173A)', text: '#e9defa', bg: '#16173A', min: 4.5 },
+  // Dark showcase sections with white and lilac text
+  { name: 'White text on dark section start (#0a0b16)', text: '#ffffff', bg: '#0a0b16', min: 4.5 },
+  { name: 'White text on pure midnight end (#030408)', text: '#ffffff', bg: '#030408', min: 4.5 },
+  { name: 'Lilac text (#e9defa) on dark section start (#0a0b16)', text: '#e9defa', bg: '#0a0b16', min: 4.5 },
+  { name: 'Lilac text (#e9defa) on pure midnight end (#030408)', text: '#e9defa', bg: '#030408', min: 4.5 },
 
   // Interactive states: placeholder, focus
-  { name: 'Placeholder text (#6b5f73) on input surface (#ffffff)', text: '#6b5f73', bg: '#ffffff', min: 4.5 },
-  { name: 'Focus ring color (#9a5b0f) against cream background', text: '#9a5b0f', bg: '#fbf7f0', min: 3.0 },
+  { name: 'Placeholder text (#94a3b8) on obsidian surface (#0d0f1a)', text: '#94a3b8', bg: '#0d0f1a', min: 4.5 },
+  { name: 'Focus ring color (#f59e0b) against deep black (#05050a)', text: '#f59e0b', bg: '#05050a', min: 3.0 },
 ]
 
 console.log('------------------------------------------------------------')

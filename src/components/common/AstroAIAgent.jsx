@@ -246,7 +246,7 @@ export default function AstroAIAgent() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-            className="mb-3 w-[calc(100vw-1.5rem)] sm:w-[400px] h-[72dvh] sm:h-[calc(100vh-9.5rem)] max-h-[680px] min-h-[380px] bg-white border border-border rounded-card shadow-soft-lg overflow-hidden flex flex-col"
+            className="mb-3 w-[calc(100vw-1.5rem)] sm:w-[400px] h-[72dvh] sm:h-[calc(100vh-9.5rem)] max-h-[680px] min-h-[380px] bg-surface border border-border rounded-card shadow-soft-lg overflow-hidden flex flex-col"
             role="dialog"
             aria-label={lang === 'hi' ? 'तारा AI ज्योतिष सहायक' : 'Tara AI Astrology Assistant'}
           >
@@ -293,7 +293,7 @@ export default function AstroAIAgent() {
                     className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-line ${
                       m.role === 'user'
                         ? 'bg-ink text-white rounded-br-sm'
-                        : 'bg-white border border-border text-ink rounded-bl-sm shadow-soft'
+                        : 'bg-surface border border-border text-ink rounded-bl-sm shadow-soft'
                     }`}
                   >
                     <p>{m.text}</p>
@@ -326,7 +326,7 @@ export default function AstroAIAgent() {
             </div>
 
             {/* Quick Prompt Chips */}
-            <div className="px-3 py-2 bg-white border-t border-border/70 flex gap-1.5 overflow-x-auto">
+            <div className="px-3 py-2 bg-surface border-t border-border/70 flex gap-1.5 overflow-x-auto">
               {quickPrompts.map((qp) => (
                 <button
                   key={qp}
@@ -344,7 +344,7 @@ export default function AstroAIAgent() {
                 e.preventDefault()
                 sendMessage()
               }}
-              className="p-3 bg-white border-t border-border flex items-center gap-2"
+              className="p-3 bg-surface border-t border-border flex items-center gap-2"
             >
               <input
                 type="text"

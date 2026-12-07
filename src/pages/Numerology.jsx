@@ -190,7 +190,7 @@ export default function Numerology() {
                       if (error) setError('')
                     }}
                     placeholder={lang === 'hi' ? 'उदा. अमित शर्मा' : 'e.g. Amit Sharma'}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border bg-cream/50 text-ink text-sm focus:bg-white focus:border-primary transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl border border-border bg-cream/50 text-ink text-sm focus:bg-surface focus:border-primary transition-colors"
                   />
                 </div>
 
@@ -206,7 +206,7 @@ export default function Numerology() {
                       setDob(e.target.value)
                       if (error) setError('')
                     }}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border bg-cream/50 text-ink text-sm focus:bg-white focus:border-primary transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl border border-border bg-cream/50 text-ink text-sm focus:bg-surface focus:border-primary transition-colors"
                   />
                 </div>
               </div>

@@ -198,7 +198,7 @@ export default function Kundli() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={lang === 'hi' ? 'उदा. अनुराग' : 'e.g. Rahul Sharma'}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border bg-cream/50 text-ink focus:bg-white focus:border-primary transition-colors text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-border bg-cream/50 text-ink focus:bg-surface focus:border-primary transition-colors text-sm"
                   />
                 </div>
 
@@ -212,7 +212,7 @@ export default function Kundli() {
                     type="date"
                     value={dob}
                     onChange={(e) => setDob(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border bg-cream/50 text-ink focus:bg-white focus:border-primary transition-colors text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-border bg-cream/50 text-ink focus:bg-surface focus:border-primary transition-colors text-sm"
                   />
                 </div>
 
@@ -230,7 +230,7 @@ export default function Kundli() {
                     className={`w-full px-4 py-2.5 rounded-xl border border-border text-sm transition-colors ${
                       isTimeUnknown
                         ? 'bg-cream text-muted/50 cursor-not-allowed'
-                        : 'bg-cream/50 text-ink focus:bg-white focus:border-primary'
+                        : 'bg-cream/50 text-ink focus:bg-surface focus:border-primary'
                     }`}
                   />
                   <div className="mt-1.5 flex items-center gap-1.5">
@@ -267,7 +267,7 @@ export default function Kundli() {
 
                   {/* Dropdown search (Local Directory + Live Global Map Search) */}
                   {isCityDropdownOpen && (
-                    <div className="absolute top-full left-0 right-0 z-30 mt-1 max-h-72 overflow-y-auto bg-white border border-border rounded-xl shadow-lg p-2">
+                    <div className="absolute top-full left-0 right-0 z-30 mt-1 max-h-72 overflow-y-auto bg-surface border border-border rounded-xl shadow-lg p-2">
                       <input
                         type="text"
                         placeholder={
@@ -417,7 +417,7 @@ export default function Kundli() {
               >
                 
                 {/* 1. Summary Bar & Print/Share Actions */}
-                <div className="card-clean p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white border-2 border-primary/20">
+                <div className="card-clean p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-surface border-2 border-primary/20">
                   <div>
                     <span className="text-[10px] uppercase tracking-widest font-bold text-primary block">
                       Vedic Astro Profile
@@ -543,7 +543,7 @@ export default function Kundli() {
                       className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                         activeTab === tab.id
                           ? 'bg-primary text-white shadow-sm'
-                          : 'bg-white border border-border text-ink hover:border-primary'
+                          : 'bg-surface border border-border text-ink hover:border-primary'
                       }`}
                     >
                       {tab.label}
@@ -560,7 +560,7 @@ export default function Kundli() {
                       </h3>
 
                       {/* North / South Style Toggle */}
-                      <div className="flex items-center gap-1.5 p-1 bg-white border border-border rounded-full text-xs">
+                      <div className="flex items-center gap-1.5 p-1 bg-surface border border-border rounded-full text-xs">
                         <button
                           onClick={() => setChartStyle('north')}
                           className={`px-3 py-1 rounded-full font-semibold transition-colors cursor-pointer ${
@@ -708,7 +708,7 @@ export default function Kundli() {
                           className={`p-4 rounded-2xl border transition-colors ${
                             md.isCurrent
                               ? 'bg-gold-light/40 border-primary/40 shadow-sm'
-                              : 'bg-white border-border'
+                              : 'bg-surface border-border'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-2">
@@ -789,7 +789,7 @@ export default function Kundli() {
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {kundliResult.doshas.map((d) => (
-                          <div key={d.key} className="p-5 rounded-2xl bg-white border border-border">
+                          <div key={d.key} className="p-5 rounded-2xl bg-surface border border-border">
                             <div className="flex items-center justify-between mb-2">
                               <h4 className="font-serif text-lg font-bold text-ink">
                                 {t(d.name)}
@@ -932,7 +932,7 @@ export default function Kundli() {
                             {t(kundliResult.predictions.remedies.charity)}
                           </span>
                         </div>
-                        <div className="p-4 rounded-xl bg-white border border-primary/30 sm:col-span-2">
+                        <div className="p-4 rounded-xl bg-surface border border-primary/30 sm:col-span-2">
                           <strong className="block text-primary uppercase tracking-wider text-[11px] mb-1">
                             {lang === 'hi' ? 'रत्न विचार एवं सावधानी' : 'Gemstone Guideline'}
                           </strong>

@@ -127,7 +127,7 @@ export default function HeroPhoto({ className = '' }) {
 
         {/* Clean Tall Editorial Arch Frame (No text overlay on photo) */}
         <div
-          className="relative w-[224px] sm:w-[290px] md:w-[324px] h-[300px] sm:h-[388px] md:h-[430px] overflow-hidden shadow-photo border-2 border-white bg-white ring-1 ring-border"
+          className="relative w-[224px] sm:w-[290px] md:w-[324px] h-[300px] sm:h-[388px] md:h-[430px] overflow-hidden shadow-photo border-2 border-white bg-surface ring-1 ring-border"
           style={{
             borderRadius: '999px 999px 28px 28px',
           }}
@@ -169,7 +169,7 @@ export default function HeroPhoto({ className = '' }) {
 
       {/* Admin Photo Tool (Visible ONLY on #edit) */}
       {showEditHelper && (
-        <div className="mt-8 p-4 bg-white border border-dashed border-primary rounded-card shadow-soft max-w-sm text-center text-xs">
+        <div className="mt-8 p-4 bg-surface border border-dashed border-primary rounded-card shadow-soft max-w-sm text-center text-xs">
           <div className="flex items-center justify-center gap-1.5 text-primary font-bold mb-2">
             <Sparkles className="w-4 h-4" />
             <span>Portrait Helper (#edit mode)</span>
