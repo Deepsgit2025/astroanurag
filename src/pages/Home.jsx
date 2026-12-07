@@ -7,6 +7,7 @@ import { siteContent } from '../data/content'
 import HeroPhoto from '../components/home/HeroPhoto'
 import LivePanchangStrip from '../components/home/LivePanchangStrip'
 import BrochureSection from '../components/common/BrochureSection'
+import HighlightsGallery from '../components/common/HighlightsGallery'
 import RouteTransition from '../components/common/RouteTransition'
 import SectionWave from '../components/common/SectionWave'
 import {
@@ -493,6 +494,9 @@ export default function Home() {
 
           </div>
         </section>
+
+        {/* ==================== 5.2. MEETUP & CONCLAVE HIGHLIGHTS ==================== */}
+        <HighlightsGallery showAboutLink={true} />
 
         {/* ==================== 5.5. RESETYOURSOUL BROCHURE & PROGRAM ==================== */}
         <BrochureSection />
