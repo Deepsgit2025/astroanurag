@@ -12,7 +12,9 @@ import {
   MapPin,
   Sparkles,
   CheckCircle2,
+  QrCode,
 } from 'lucide-react'
+import UpiPaymentPanel from './UpiPaymentPanel'
 
 const TOPICS = [
   { id: 'kundli', en: 'Astrology & Kundli Analysis', hi: 'ज्योतिष एवं जन्मकुंडली विश्लेषण' },
@@ -53,6 +55,10 @@ export default function BookingModal() {
     notes: defaultNotes || '',
   })
   const [submitted, setSubmitted] = useState(false)
+  const [showPayment, setShowPayment] = useState(false)
+  const [paymentAmount, setPaymentAmount] = useState('501')
+  const [utr, setUtr] = useState('')
+  const [paymentSavedNotice, setPaymentSavedNotice] = useState('')
 
   useEffect(() => {
     if (isOpen) {
@@ -104,6 +110,13 @@ export default function BookingModal() {
       `${lang === 'hi' ? 'पसंदीदा दिनांक' : 'Preferred Date'}: ${form.preferredDate}`,
       `${lang === 'hi' ? 'समय स्लॉट' : 'Time Slot'}: ${slotLabel}${form.exactTime ? ` (${form.exactTime})` : ''}`,
       form.notes.trim() ? `${lang === 'hi' ? 'जन्म विवरण / प्रश्न' : 'Birth Details / Notes'}: ${form.notes.trim()}` : null,
+      showPayment && Number(paymentAmount) > 0
+        ? `${lang === 'hi' ? 'भुगतान राशि' : 'Payment'}: ₹${paymentAmount} (10% Website Cut: ₹${(
+            Number(paymentAmount) * 0.1
+          ).toFixed(0)} | Net: ₹${(Number(paymentAmount) * 0.9).toFixed(0)})${
+            utr.trim() ? ` | UTR: ${utr.trim()}` : ''
+          }`
+        : null,
       '',
       lang === 'hi'
         ? 'कृपया उपलब्धता की पुष्टि करें। धन्यवाद!'
@@ -326,6 +339,48 @@ export default function BookingModal() {
                   }
                   className="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-border text-ink text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary"
                 />
+              </div>
+
+              {/* UPI QR Payment Gateway Toggle (Optional) */}
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setShowPayment((v) => !v)}
+                  className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-primary/40 bg-gold-light/50 text-xs font-bold text-primary hover:bg-gold-light transition-colors cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <QrCode className="w-4 h-4" />
+                    <span>
+                      {lang === 'hi'
+                        ? 'UPI QR द्वारा भुगतान करें (10% कट सहित)'
+                        : 'Pay via UPI QR Gateway (10% Website Cut)'}
+                    </span>
+                  </span>
+                  <span>{showPayment ? '−' : '+'}</span>
+                </button>
+
+                {showPayment && (
+                  <UpiPaymentPanel
+                    amount={paymentAmount}
+                    onAmountChange={setPaymentAmount}
+                    utr={utr}
+                    onUtrChange={setUtr}
+                    topicLabel={TOPICS.find((t) => t.id === form.topic)?.en || 'Consultation'}
+                    onRecordPayment={(entry) =>
+                      setPaymentSavedNotice(
+                        lang === 'hi'
+                          ? `₹${entry.amount} दर्ज किया गया (10% कट: ₹${entry.cut10})`
+                          : `Saved ₹${entry.amount} (10% Website Cut: ₹${entry.cut10})`
+                      )
+                    }
+                  />
+                )}
+
+                {paymentSavedNotice && (
+                  <div className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+                    {paymentSavedNotice}
+                  </div>
+                )}
               </div>
 
               {/* Submit */}

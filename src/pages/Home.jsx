@@ -6,6 +6,7 @@ import { useBooking } from '../context/BookingContext'
 import { siteContent } from '../data/content'
 import HeroPhoto from '../components/home/HeroPhoto'
 import LivePanchangStrip from '../components/home/LivePanchangStrip'
+import SacredMantraCard from '../components/home/SacredMantraCard'
 import BrochureSection from '../components/common/BrochureSection'
 import HighlightsGallery from '../components/common/HighlightsGallery'
 import RouteTransition from '../components/common/RouteTransition'
@@ -202,6 +203,9 @@ export default function Home() {
 
         {/* Live Vedic Panchang & Planetary Transit Strip */}
         <LivePanchangStrip />
+
+        {/* Interactive Daily Sacred Mantra & 108-Bead Jap Counter */}
+        <SacredMantraCard />
 
         {/* Section Divider Wave */}
         <SectionWave fill="#ffffff" />

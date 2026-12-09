@@ -58,12 +58,14 @@ export default function AuroraBackground() {
         className="hidden md:block fixed top-0 left-0 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-[#ea580c]/14 via-[#f59e0b]/12 to-[#be123c]/10 blur-[95px]"
       />
 
-      {/* Mobile Sacred Saffron & Haldi Wash */}
-      <div
+      {/* Mobile Sacred Saffron & Haldi Animated Glow */}
+      <motion.div
+        animate={{ opacity: [0.75, 1, 0.75], scale: [1, 1.05, 1] }}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
         className="md:hidden absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 18% 12%, rgba(234, 88, 12, 0.14), transparent 48%), radial-gradient(circle at 82% 78%, rgba(245, 158, 11, 0.15), transparent 50%)',
+            'radial-gradient(circle at 18% 12%, rgba(234, 88, 12, 0.18), transparent 48%), radial-gradient(circle at 82% 78%, rgba(245, 158, 11, 0.20), transparent 50%)',
         }}
       />
 

@@ -26,26 +26,26 @@ export default function RouteTransition({ children }) {
 
   return (
     <div className="relative">
-      {/* Celestial Curtain Wipe */}
+      {/* Sacred Kesariya Orange & Kumkum Curtain Wipe (Visible on Phone & Desktop) */}
       <motion.div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-[#f59e0b] via-[#b0245f] to-[#5b3ba8] pointer-events-none"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-[#ea580c] via-[#c2410c] to-[#be123c] pointer-events-none"
         initial={{ scaleY: 1 }}
         animate={{ scaleY: 0 }}
         exit={{ scaleY: 1 }}
-        transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.52, ease: [0.76, 0, 0.24, 1] }}
         style={{ transformOrigin: 'top' }}
       >
-        <div className="p-5 rounded-full bg-white/20 backdrop-blur-md shadow-2xl">
+        <div className="p-4 sm:p-5 rounded-full bg-white/20 backdrop-blur-md shadow-2xl border border-amber-200/40">
           <Logo showWordmark={false} size="large" variant="dark" />
         </div>
       </motion.div>
 
-      {/* Main Page Content */}
+      {/* Smooth Mobile-Visible Page Reveal */}
       <motion.div
-        initial={{ opacity: 0, y: 18, scale: 0.99 }}
+        initial={{ opacity: 0, y: 24, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: -12 }}
-        transition={{ duration: 0.42, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+        exit={{ opacity: 0, y: -14, scale: 0.99 }}
+        transition={{ duration: 0.44, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </motion.div>
