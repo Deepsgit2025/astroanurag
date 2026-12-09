@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Sparkles, RotateCcw, ChevronRight, QrCode } from 'lucide-react'
+import { Sparkles, RotateCcw, ChevronRight, Calendar } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
 import { useBooking } from '../../context/BookingContext'
 
@@ -107,13 +107,13 @@ export default function SacredMantraCard() {
             onClick={() =>
               openBooking({
                 topic: 'other',
-                notes: lang === 'hi' ? 'दक्षिणा / परामर्श बुकिंग (UPI QR)' : 'Consultation / Dakshina Booking via UPI QR',
+                notes: lang === 'hi' ? 'व्यक्तिगत परामर्श एवं मंत्र मार्गदर्शन' : 'Personal Consultation & Mantra Guidance',
               })
             }
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#7c2d12] hover:bg-[#9a3412] text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
           >
-            <QrCode className="w-3.5 h-3.5 text-amber-200" />
-            <span>{lang === 'hi' ? 'QR से बुक करें' : 'Book / Pay QR'}</span>
+            <Calendar className="w-3.5 h-3.5 text-amber-200" />
+            <span>{lang === 'hi' ? 'सत्र बुक करें' : 'Book Session'}</span>
           </button>
         </div>
       </motion.div>
